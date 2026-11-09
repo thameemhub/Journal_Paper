@@ -8,3 +8,5 @@
 # manuscript/ is its own git repository
 manuscript/
 layout_png/
+working/faster_rcnn/repos/
+working/**/repos/
