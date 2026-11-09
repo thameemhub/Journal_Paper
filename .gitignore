@@ -1,0 +1,10 @@
+# Root repo: track Markdown deliverables and the helper scripts only.
+*
+!*/
+!*.md
+!rewrite_tools/*.py
+!layout_tools/*.py
+!.gitignore
+# manuscript/ is its own git repository
+manuscript/
+layout_png/
