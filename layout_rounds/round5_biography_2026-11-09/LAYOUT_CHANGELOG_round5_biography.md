@@ -1,6 +1,6 @@
 # Layout changelog, group 5 (biography), 2026-11-09
 
-Manuscript: before `ac386aa`, after: the commit "Biography: class \biophoto macro…" (hash in the project-repo commit message).
+Manuscript: before `ac386aa`, after `384ff48`.
 Tools: `layout_tools/bio_biophoto.py` (replaces the block; asserts the three texts are verbatim). `layout_tools/layout_integrity.py` gained one named exception, `APPROVED_REMOVED_LENGTHS`, for the removed layout lengths.
 
 ## Template convention (`template_ijprai/ws-ijprai.tex` L287–308, `ws-ijprai.cls` L998–1028)
