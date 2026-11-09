@@ -60,3 +60,9 @@ In sections not yet rewritten, these sentences will be kept verbatim apart from 
 **Q13 (optional, Limitations).** Do you want to add an explicit limitation on test-set size? For example: "the held-out test split has 25 images and 28 defect instances, so each missed defect changes FNR_defects by about 3.6 percentage points". All of these numbers are in the paper. Not added, because it would be a new statement.
 
 **Still open:** Q1 (TODO), Q2/V1 and V3 (versions, TensorRT), Q3 (0.57 < 0.60), Q8 (no-cap wording), OT1/OT2 (triplet naming), C3/C8, U3, U18, U21, U23, U29, U37, U38, U44, U46, U49, U50, U51.
+
+## Added in layout round 2 (2026-11-09)
+
+**L1 (title length).** The title sets in three lines at the template's 10 pt bold, longer than the template suggests ("try not to use more than 3 lines"). The last keyword line falls onto page 2. Author decision 2026-11-09: leave as is for now; the title may be shortened later. *Unchanged.*
+
+**L2 (running head and title-page names).** Open. The even-page running head reads "M. T. S. Mohammed, L. N. and S. V. George", and the title page lists "Mohammed Thameem Sulthan M", "Lingesh N", "Sam V George". Please give the names exactly as they should appear, in one form for both places. *Unchanged until then.*
