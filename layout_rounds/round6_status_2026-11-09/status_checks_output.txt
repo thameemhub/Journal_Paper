@@ -1,0 +1,15 @@
+pages 48
+page size mm: 210.0 x 297.0
+body font faces: ['AKHCZK+LMRoman10-BoldItalic-Identity-H', 'BZIVMZ+LMRoman10-Bold-Identity-H', 'BZIVMZ+LMRoman9-Bold-Identity-H', 'BZIVMZ+LMRoman9-Italic-Identity-H', 'BZIVMZ+LMRoman9-Regular-Identity-H', 'FKPJSN+LMRoman8-Bold-Identity-H', 'IHAIZV+LMRoman8-Regular-Identity-H', 'IHAIZV+LMRoman9-Bold-Identity-H', 'IHAIZV+LMRoman9-Regular-Identity-H', 'IXFAWU+LMRoman8-Italic-Identity-H', 'IXFAWU+LMRoman9-Italic-Identity-H', 'IXFAWU+LMRoman9-Regular-Identity-H', 'KPXLOM+LMRoman9-Italic-Identity-H', 'NOMARO+LMRoman9-Regular-Identity-H', 'TQTHRL+LMRoman10-Regular-Identity-H', 'UTACNV+LMRoman9-Bold-Identity-H', 'VDVGTR+LMRoman7-Regular-Identity-H', 'YEUUOC+LMRoman10-Italic-Identity-H']
+cmr/Computer Modern substitution present: True
+pages with draft stamp text in header zone: []
+p1 footer folio: '1'
+running-head/page-number mismatches: none (pp. 2-48)
+p2 running-head fonts: {'LMRoman8-Regular', 'LMRoman8-Italic'}
+abstract words: 168
+keywords: 5 Few-shot object detection; industrial defect detection; container inspection; feature hint distillation; metric learning.
+running title words: 6
+bibitems: 38
+numbered reference list (e.g. "38.") found: True
+todo in source: main_ijprai_rewritten.tex 38 \newcommand{\todo}[1]{\textcolor{red}{[\textbf{TODO:} #1]}}
+todo/??-like text in PDF: [(27, 'ogged for future empirical comparison (\\todo{RERUN: ImageNet-only')]
