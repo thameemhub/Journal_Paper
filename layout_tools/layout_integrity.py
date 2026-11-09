@@ -75,6 +75,14 @@ def env_hash(s, lab):
     return None
 
 
+# Layout lengths (not values) removed with an approved layout change: (file, Counter, reason).
+# Applied only to numbers *missing* after the edit; every other difference still fails.
+APPROVED_REMOVED_LENGTHS = [
+    ('main_ijprai_rewritten.tex', Counter({'10': 4, '1.15': 3, '0': 6, '3.7': 3, '14': 2}),
+     'layout round 5: manual biography minipages replaced by the class \\biophoto macro '
+     '(\\vspace*{10pt}, \\baselineskip=10pt x3, 1.15in x3, \\vspace{0pt} x6, 3.7in x3, \\vspace*{14pt} x2)'),
+]
+
 ok = True
 num_report, tab_report, frozen_report = [], [], []
 for f in FILES:
@@ -85,6 +93,10 @@ for f in FILES:
     # numbers outside tables
     strip_tab = lambda s: re.sub(r'\\begin\{tabular.*?\\end\{tabular[x*]?\}', ' ', s, flags=re.S)
     no, nn = numbers(strip_tab(bo)), numbers(strip_tab(bn))
+    for ef, ec, why in APPROVED_REMOVED_LENGTHS:
+        if ef == f and (no - nn) == ec and not (nn - no):
+            num_report.append(f'{f}: approved removal of layout lengths only ({why})')
+            nn = no
     if no != nn:
         ok = False
         num_report.append(f'{f}: +{dict(nn - no)} -{dict(no - nn)}')
