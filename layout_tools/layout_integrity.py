@@ -36,6 +36,19 @@ def strip_fmt(cell):
     return c
 
 
+# Author-approved text changes inside table cells: (label, before, after, reason)
+APPROVED_CELL_CHANGES = [
+    ('tab:cross_dataset_specs', 'Licence', 'License', 'American spelling, author-approved 2026-11-09'),
+]
+
+
+def apply_approved(lab, rows):
+    for l, a, b, _ in APPROVED_CELL_CHANGES:
+        if l == lab:
+            rows = [tuple(b if c == a else c for c in r) for r in rows]
+    return rows
+
+
 def tables(s):
     out = {}
     for m in re.finditer(r'\\begin\{table\}.*?\\end\{table\}', s, re.S):
@@ -79,7 +92,9 @@ for f in FILES:
     for lab in to:
         if lab not in tn:
             ok = False; tab_report.append(f'{lab}: MISSING after edit'); continue
-        same = to[lab][0] == tn[lab][0]
+        same = apply_approved(lab, to[lab][0]) == tn[lab][0]
+        if same and to[lab][0] != tn[lab][0]:
+            tab_report.append(f'{lab}: approved cell change applied ({[c[1:3] for c in APPROVED_CELL_CHANGES if c[0] == lab]})')
         if not same:
             ok = False
         tab_report.append(f'{lab}: {len(to[lab][0])} rows, cells {"IDENTICAL" if same else "DIFFERENT"}')
