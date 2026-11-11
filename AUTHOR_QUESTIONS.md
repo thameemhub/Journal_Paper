@@ -66,3 +66,7 @@ In sections not yet rewritten, these sentences will be kept verbatim apart from 
 **L1 (title length).** The title sets in three lines at the template's 10 pt bold, longer than the template suggests ("try not to use more than 3 lines"). The last keyword line falls onto page 2. Author decision 2026-11-09: leave as is for now; the title may be shortened later. *Unchanged.*
 
 **L2 (running head and title-page names).** Open. The even-page running head reads "M. T. S. Mohammed, L. N. and S. V. George", and the title page lists "Mohammed Thameem Sulthan M", "Lingesh N", "Sam V George". Please give the names exactly as they should appear, in one form for both places. *Unchanged until then.*
+
+## Added in the integrity-flags round (2026-11-11)
+
+**I1 (similarity checker, flag 2 "Replaced characters").** Open. Flag 2 details from the checker (pages, count, characters). Not yet available. Until they are supplied, nothing in the text, math or fonts is changed for this flag. The three candidates are listed in `layout_rounds/round4_integrity_flags_2026-11-11/INTEGRITY_DIAGNOSIS.md`, section 3: Greek math tokens, the `ffi` ligature mapping, and the unmapped display operators. *Unchanged.*
