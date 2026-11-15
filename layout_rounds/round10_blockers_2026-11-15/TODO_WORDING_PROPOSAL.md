@@ -17,7 +17,7 @@ Three places are involved. For two of them there is a choice that only you can m
 - **1A** deletes the sentence. It says nothing that needs confirming.
 - **1B** needs you to confirm that no ImageNet-only run was made. I found none in the project, but I cannot know what exists outside it.
 
-Source change for 1A: the text from ` An ImageNet-only initialized` to `pre-training\}}).` is removed, 143 characters. Nothing else on the line changes.
+Source change for 1A: the text from ` An ImageNet-only initialized` to `pre-training\}}).` is removed, 161 characters in the source (it ends the paragraph). Nothing else on the line changes.
 
 ## 2. Section 6.1: the statement of what was used
 
