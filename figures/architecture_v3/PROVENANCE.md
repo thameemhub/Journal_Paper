@@ -1,0 +1,8 @@
+# Provenance, architecture_v3 (DRAFT, 2026-11-15)
+
+- Style rules taken: abstract conventions only, from the written spec in the task (section 2.1): left-to-right grid layout, thin outlines, role-coded pastel fills, trapezoid backbones, stacked-slab feature pyramids, pentagon RoI, dashed stage containers, small square output tags, solid data and dashed red loss arrows. The reference image `figures\reference\style_ref.png` did not exist and was not opened; no reference image is in any output or paper folder.
+- Content taken from any reference: none. No pixel, coordinate, label, text or layout of any reference was traced, copied or embedded.
+- Structure and content of every figure: the paper's own previous figures (round 13 sources, `manuscript_r15_DRAFT\figures\src`), with the same nodes, arrows, labels and coordinates; only the style keys changed (rules in `layout_tools\r15v3_restyle.py`).
+- Shapes reused from the paper's own earlier figures: pentagon RoI and token shapes, hexagon embedding token, circled operators, double outline for frozen modules, square-cornered losses, dashed containers.
+- Possible adaptation of a published figure (for the authors to decide; not decided here): Fig. 1 (Faster R-CNN baseline) follows the standard Faster R-CNN block layout (backbone, FPN, RPN, RoI, head), and Fig. 2 extends it. If the paper's Fig. 1 or Fig. 2 was originally drawn after a figure in a published paper (for example the Faster R-CNN, FPN, or Detectron2 papers), cite it or confirm it is the authors' own drawing.
+- Thumbnail (`thumbnails\source_support_box.png`, Figs. 1, 2, 4a, 6a): the paper's existing image from its own dataset. Licence status: to be confirmed by authors.
