@@ -47,6 +47,8 @@ Figs. 1, 4, 5, 6, 7 and 9 have no marker and no "Cn" entry. Current look: `png\s
 8. **Value-integrity script.** Removing the labels removes 21 tokens that contain a digit (`C1` to `C7`). In Step 5 they will be listed one by one as the only expected differences.
 9. **Not part of the paper, not touched:** the earlier manuscript versions in `manuscript\sections\` and `manuscript\sections_humanized\` (12 label tokens each), and the copies in `overleaf_upload_DRAFT_2026-11-15\` and `archive_old\`. The Overleaf folder is rebuilt in Step 5.
 
+10. **Fig. 3 connectors are drawn in two pieces**, from the top block to the marker and from the marker to the bottom block (`fig3_change_map.tex`, lines 94-125). If only the marker is removed, each connector has a gap in the middle. The smallest fix is to draw each connector as one line from the top block to the bottom block, with the same colour, width, dash pattern and arrow head. I will show it to you in Step 4 before applying.
+
 One remark outside this task: the last sentence of Section 4.2 says the design "ensures orthogonal gradient propagation and sharp categorical boundaries". It has no C-label, so it is not in the inventory, and your rewrite rules cover Section 4.3 only. I have not touched it.
 
 ## Full inventory
