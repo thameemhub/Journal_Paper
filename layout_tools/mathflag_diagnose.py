@@ -103,7 +103,14 @@ def relfile(tag):
     p = tagfile.get(tag, '')
     p = p.replace('\\', '/')
     i = p.lower().find('manuscript/')
-    return p[i + len('manuscript/'):] if i >= 0 else (os.path.basename(p) or '(bundle file)')
+    if i >= 0:
+        return p[i + len('manuscript/'):]
+    parts = [x for x in p.split('/') if x not in ('', '.')]
+    for k in range(len(parts)):  # a build made from a copy of the manuscript: match the longest suffix that exists
+        cand = '/'.join(parts[k:])
+        if os.path.isfile(os.path.join(M, cand)):
+            return cand
+    return os.path.basename(p) or '(bundle file)'
 
 
 def sync_lookup(page, x, y):
@@ -261,12 +268,18 @@ def describe(file, line, trig_cp, method, in_figure, page_files):
                         fig_src=fig_src, ops='', src=L[inc[0] - 1].strip()[:300])
     if rx is not None and not rx.search(L[line - 1]):
         hit = None
+        # inside a display equation, look within that equation first (SyncTeX often reports its last line)
+        eq0 = next((e for e in enc0 if e['env'] in ('equation', 'align', 'eqnarray', 'multline', 'gather')), None)
+        if eq0:
+            inside = [j for j in range(eq0['a'], (eq0['b'] or eq0['a']) + 1) if rx.search(L[j - 1])]
+            if inside:
+                hit = min(inside, key=lambda j: abs(j - line))
         for d in range(1, 25):
+            if hit:
+                break
             for j in (line - d, line + d):
                 if 1 <= j <= len(L) and rx.search(L[j - 1]):
                     hit = j; break
-            if hit:
-                break
         if hit:
             use = hit
             note = 'SyncTeX line %d; construct on nearest line %d' % (line, hit)
