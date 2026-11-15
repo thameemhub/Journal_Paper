@@ -130,3 +130,12 @@ Before = the figure currently in manuscript_r15_DRAFT (for Fig. 2: the v3 pilot 
 - Arrows and blocks: same TikZ \draw and \node commands as the previous source; only style keys changed (see r15v3_restyle.py rules).
 - Text layer: clean. Grayscale: fig6_deployment_pipeline_grayscale_DRAFT.png (roles differ by shape and outline as well as tone).
 - Result: PASS
+
+## Set-level checks (Stage F, report only)
+
+- Figure set (/fig:audit-figure-set, multipanel): one palette and one legend vocabulary (Frozen = double outline, Trainable = single outline, Data Flow solid, Loss / Distill dashed red) across all figures; panels 4a/4b, 5a/5b, 6a/6b, 7a/7b share size 60.96 x 43.10 mm and type sizes.
+- Visual artifacts (2.3): no shading, shadows, opacity, gradients, clipart or paragraph text in any source; the only raster is the papers own thumbnail (Figs. 1, 2, 4a, 6a). The snowflake glyph in Fig. 10 is existing paper content (kept, content frozen).
+- Repro lock: sources + figref.tex + thumbnails + cmex-tounicode.tex rebuild every PDF with the portable pdfLaTeX (TinyTeX) via layout_tools/r13_build.py; integration via r15v3_integrate.py.
+- Journal (/fig:verify-journal, IJPRAI): vector PDFs, all fonts embedded (no Type 3), text >= 7 pt, widths 127 / 60.96 mm within the 5 in text width. IJPRAI artwork rules were not re-fetched online in this run (unverified target in the suite memory).
+- Grayscale: *_grayscale_DRAFT.png per figure; roles stay separable by shape (trapezoid, slabs, pentagon, tags) and line style (double, dashed).
+- Known, unchanged layout items: Fig. 7a "Dap" label close to its arrow; Fig. 9 one crossing (F12, accepted); Fig. 10 dashed Fail line passes through "Adaptation".
