@@ -108,3 +108,9 @@ My view has not changed: these Greek letters are the standard symbols of the fie
 - Tables 6, 8 and 11: several adjacent cells touch each other (for example the Extreme R-CNN row of Table 6). It is the same in both PDFs. These tables are protected, so I did not touch them.
 - The checker's own pages, count and characters have still not been supplied.
 - If you compile on Overleaf, upload `cmex-tounicode.tex` and the two rebuilt Fig. 4 PDFs.
+
+## 7. Notation decision, recorded later on 2026-11-15
+
+Asked how far the rename should go, you answered **"Keep the Greek symbols"**. To the second question (which names, if renaming) you selected the proposed names. The two answers point in different directions. I followed the first, because it is the one that decides whether anything is renamed and it changes nothing in the paper. **No symbol was renamed.** If you did mean to rename, say whether the protected Tables 9, 11 and 12 may be opened, and I will apply the names in section 5.
+
+With the Greek symbols kept, the note to use is `SUBMISSION_NOTE_final.md` in this folder.
