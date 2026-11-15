@@ -34,7 +34,9 @@ def log(rows):
 
 def archive(src, sub, what):
     dst = os.path.join(ARCH, sub, os.path.basename(src))
-    assert not os.path.exists(dst), dst
+    k = 2
+    while os.path.exists(dst):   # a figure archived before (re-integration): keep both, never overwrite
+        dst = os.path.join(ARCH, sub, '%s_v%d%s' % (os.path.splitext(os.path.basename(src))[0], k, os.path.splitext(src)[1])); k += 1
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     h, n = sha(src), os.path.getsize(src)
     shutil.copy2(src, dst)
