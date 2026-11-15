@@ -1,1 +1,2 @@
 - Stage 1: figref.tex written (reference image absent, Reddit blocked; default pattern used).
+- Fig. 2: restyled with figref.tex; audit clean (no overlaps, arrows unchanged); text layer clean; words identical to current Fig. 2.
