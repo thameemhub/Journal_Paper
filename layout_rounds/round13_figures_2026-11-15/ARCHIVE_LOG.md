@@ -25,3 +25,20 @@ Old figure sources and PDFs moved to `C:\Journal_Paper\archive_old\figures_befor
 | `manuscript\figures\fig_supp1a_head_cls.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp1a_head_cls.pdf` | 17284 | `2f3c0c1eb336` |
 | `manuscript\figures\src\fig_supp1b_head_reg.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp1b_head_reg.tex` | 2246 | `acde199cb9e8` |
 | `manuscript\figures\fig_supp1b_head_reg.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp1b_head_reg.pdf` | 16570 | `204edf0e163f` |
+
+## Batch 2: Figs. 6, 7, 8, 9 (12 files)
+
+| From | To | Bytes | SHA-256 (first 12) |
+|---|---|---|---|
+| `manuscript\figures\src\fig_supp2a_hint_extract.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp2a_hint_extract.tex` | 1751 | `8845a78c8c2c` |
+| `manuscript\figures\fig_supp2a_hint_extract.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp2a_hint_extract.pdf` | 40527 | `56f1f5244a3a` |
+| `manuscript\figures\src\fig_supp2b_hint_loss.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp2b_hint_loss.tex` | 1600 | `01c514959364` |
+| `manuscript\figures\fig_supp2b_hint_loss.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp2b_hint_loss.pdf` | 19380 | `78ac824f6037` |
+| `manuscript\figures\src\fig_supp3a_triplet_before.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp3a_triplet_before.tex` | 1305 | `5854e164c95c` |
+| `manuscript\figures\fig_supp3a_triplet_before.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp3a_triplet_before.pdf` | 15875 | `85621baaee5c` |
+| `manuscript\figures\src\fig_supp3b_triplet_after.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp3b_triplet_after.tex` | 1459 | `4fe8f53040ee` |
+| `manuscript\figures\fig_supp3b_triplet_after.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp3b_triplet_after.pdf` | 20120 | `7fdbf8fbd656` |
+| `manuscript\figures\src\fig3_loss_flow.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig3_loss_flow.tex` | 4375 | `314b45cff914` |
+| `manuscript\figures\fig3_loss_flow.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig3_loss_flow.pdf` | 111813 | `6ff9978039c4` |
+| `manuscript\figures\src\fig_supp5_training_schedule.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp5_training_schedule.tex` | 5533 | `465f6fbfb8c1` |
+| `manuscript\figures\fig_supp5_training_schedule.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp5_training_schedule.pdf` | 17727 | `5c1db06b063a` |
