@@ -1,12 +1,12 @@
 # Overleaf upload list
 
-Date: 2026-11-15. Folder: `C:\Journal_Paper\overleaf_upload_r15_DRAFT` (49 files, 3.0 MB).
+Date: 2026-11-15. Folder: `C:\Journal_Paper\overleaf_upload_r15_DRAFT` (49 files, 3.1 MB).
 
 Upload the folder as it is and keep the sub-folders. On Overleaf set the compiler to **pdfLaTeX** and the main document to `main_ijprai_rewritten.tex`.
 
-**Test compile of this folder alone (pdfLaTeX, TeX Live 2026):** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on main_ijprai_rewritten.pdf (48 pages, 1846706 bytes).
+**Test compile of this folder alone (pdfLaTeX, TeX Live 2026):** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on main_ijprai_rewritten.pdf (48 pages, 1846639 bytes).
 
-**Same test with the job name `output`, as on Overleaf:** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on output.pdf (48 pages, 1846706 bytes).
+**Same test with the job name `output`, as on Overleaf:** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on output.pdf (48 pages, 1846639 bytes).
 
 The journal class reads the biography photos from a folder named after the compile job. Overleaf names the job `output`, so the three photos are in the folder twice: in `main_ijprai_rewritten/` and in `output/`.
 
@@ -52,24 +52,24 @@ The journal class reads the biography photos from a folder named after the compi
 |---|---|---|---|
 | `figures/ext_confusion_A_full_data.png` | 47302 | `5fb2f1f1c4f4` | figure |
 | `figures/ext_confusion_B_V4_Extreme_RCNN_K10.png` | 50781 | `1237f4be17a1` | figure |
-| `figures/fig1_faster_rcnn_baseline.pdf` | 112263 | `1ffc844bd170` | figure |
-| `figures/fig1_pipeline_overview.pdf` | 95735 | `cf89a39fbb6c` | figure |
+| `figures/fig1_faster_rcnn_baseline.pdf` | 114203 | `c5e5b0f291f4` | figure |
+| `figures/fig1_pipeline_overview.pdf` | 97680 | `b0f48336e454` | figure |
 | `figures/fig2_proposed_extreme_rcnn.pdf` | 116604 | `b54d28cb8269` | figure |
-| `figures/fig3_change_map.pdf` | 57619 | `92d9a04bba9a` | figure |
-| `figures/fig3_loss_flow.pdf` | 108983 | `1d34cffe785a` | figure |
-| `figures/fig5_dataset_splits.pdf` | 105914 | `8a75b5fe40e2` | figure |
-| `figures/fig6_deployment_pipeline.pdf` | 96359 | `ce1165c27fa7` | figure |
+| `figures/fig3_change_map.pdf` | 59513 | `5c573bac599d` | figure |
+| `figures/fig3_loss_flow.pdf` | 110913 | `fdd29b75f7b1` | figure |
+| `figures/fig5_dataset_splits.pdf` | 107869 | `eb30f860c199` | figure |
+| `figures/fig6_deployment_pipeline.pdf` | 98264 | `672f661cfa48` | figure |
 | `figures/fig_qualitative_overlay.pdf` | 72212 | `d09998d33f7a` | figure |
 | `figures/fig_qualitative_shaded.pdf` | 36057 | `ed1ca32726b5` | figure |
-| `figures/fig_supp1a_head_cls.pdf` | 62945 | `83697eacf0f3` | figure |
-| `figures/fig_supp1b_head_reg.pdf` | 68814 | `fe4ea947d006` | figure |
-| `figures/fig_supp2a_hint_extract.pdf` | 61137 | `a11c0e6a0b1a` | figure |
-| `figures/fig_supp2b_hint_loss.pdf` | 113095 | `cbf2a8f8e2a0` | figure |
-| `figures/fig_supp3a_triplet_before.pdf` | 51146 | `9ece56285564` | figure |
-| `figures/fig_supp3b_triplet_after.pdf` | 86656 | `7ef011f9b9ec` | figure |
-| `figures/fig_supp4a_synth_perturb.pdf` | 110048 | `f0fec51685bb` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |
-| `figures/fig_supp4b_synth_canvas.pdf` | 102251 | `599cb6cf9ebf` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |
-| `figures/fig_supp5_training_schedule.pdf` | 58050 | `acdb7e058afd` | figure |
+| `figures/fig_supp1a_head_cls.pdf` | 64867 | `aac3121b4aca` | figure |
+| `figures/fig_supp1b_head_reg.pdf` | 70740 | `0d928f050d84` | figure |
+| `figures/fig_supp2a_hint_extract.pdf` | 63094 | `3fe8f25a7ca5` | figure |
+| `figures/fig_supp2b_hint_loss.pdf` | 115025 | `2c196353e972` | figure |
+| `figures/fig_supp3a_triplet_before.pdf` | 53079 | `57a3c7df4424` | figure |
+| `figures/fig_supp3b_triplet_after.pdf` | 88599 | `3daafa89b1fc` | figure |
+| `figures/fig_supp4a_synth_perturb.pdf` | 111954 | `c20ff0b7b786` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |
+| `figures/fig_supp4b_synth_canvas.pdf` | 104175 | `c28aedb711e0` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |
+| `figures/fig_supp5_training_schedule.pdf` | 59959 | `a357ebafe05c` | figure |
 | `figures/fnr_ablation_comparison.png` | 104273 | `95c8e68b4743` | figure |
 | `figures/fsod_kshot_benchmark.png` | 144490 | `08e49919b495` | figure |
 

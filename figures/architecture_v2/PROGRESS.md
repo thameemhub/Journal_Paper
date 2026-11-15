@@ -1,2 +1,5 @@
 - Stage 1: figref.tex written (reference image absent, Reddit blocked; default pattern used).
 - Fig. 2: restyled with figref.tex; audit clean (no overlaps, arrows unchanged); text layer clean; words identical to current Fig. 2.
+- Fig. 2 integrated in manuscript_r15_DRAFT: builds 48 pp, labels unchanged, integrity PASS, text layer clean, no leftovers.
+- Figs. 1, 3, 4-7 (panels), 8, 9, 10, 11, 17 restyled with figref.tex (same 15 sources as round 13); words identical to round 14; contact sheets build/sheet0.png, sheet1.png reviewed: no overlaps or clipping.
+- All integrated in one batch (one rebuild): Tectonic and pdfLaTeX 48 pp, 0 errors, labels/pages unchanged, integrity PASS, text layer clean (Tectonic keeps the 8 known CMEX control characters), no C1-C7/\todo/extit.
