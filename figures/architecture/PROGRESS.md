@@ -1,0 +1,3 @@
+- Stage 1 done (2026-11-15): PLAN.md
+- Stage 2 done: arch_overview.tex, .pdf, .svg, .png (400 dpi)
+- Stage 3 done: QC_REPORT.md, content_check_DRAFT.txt, textlayer_scan_DRAFT.txt, arch_overview_grayscale_DRAFT.png (2 render rounds)

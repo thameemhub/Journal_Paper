@@ -1,0 +1,2 @@
+text-layer: flagged spans [] | U+FFFD 0 | private 0 | tabs/control 0 | non-ASCII []
+fonts ['AXRVOE+LMRoman8-Regular', 'BITDDK+LMRoman8-Bold', 'JZNSLW+CMMI7', 'ZGRWKB+CMR8', 'ZKQUPO+CMMI8']

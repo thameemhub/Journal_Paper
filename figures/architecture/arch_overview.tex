@@ -1,0 +1,74 @@
+\documentclass[border=0pt]{standalone}
+\input{figjournal.tex}
+% arch_overview -- Extreme R-CNN architecture (primary figure, round 14 draft). Final size 127.0 x 61.9 mm.
+% Same blocks, arrows and labels as Fig. 2 of the paper; built on the shared style figjournal.tex.
+\graphicspath{{../thumbnails/}{thumbnails/}}
+% Content as in the previous version: every block, arrow and label kept; layout, sizes and styles changed.
+\begin{document}
+\begin{tikzpicture}
+\path[use as bounding box] (0,0) rectangle (127.0,61.9);
+
+% ---- input and sample synthesis ----
+\node[thumb] (img) at (8.5,35) {\includegraphics[width=9mm,height=9mm,keepaspectratio]{source_support_box.png}};
+\node[lbl, below=0.6mm of img] {Input Image};
+\node[data, minimum width=14mm] (synth) at (24.5,35) {Sample\\Synthesis};
+\draw[aData] (img.east) -- (synth.west);
+\node[junction] (split_syn) at (34.5,35) {};
+\draw[aData, -] (synth.east) -- (split_syn);
+
+% ---- teacher and student streams ----
+\node[frozen, minimum width=14.5mm] (t_back) at (44.5,48) {Teacher\\Backbone};
+\node[trainable, minimum width=14.5mm] (s_back) at (44.5,18.5) {Student\\Backbone};
+\draw[aData] (split_syn) |- (t_back.west);
+\draw[aData] (split_syn) |- (s_back.west);
+\node[frozen, minimum width=13mm] (t_fpn) at (61.5,48) {Teacher\\FPN};
+\node[trainable, minimum width=13mm] (s_fpn) at (61.5,18.5) {Student\\FPN};
+\draw[aData] (t_back.east) -- (t_fpn.west);
+\draw[aData] (s_back.east) -- (s_fpn.west);
+
+% ---- masked hint distillation ----
+\node[loss, minimum width=13mm] (hint_loss) at (61.5,34) {Hint Loss};
+\draw[aLoss] (t_fpn.south) -- (hint_loss.north);
+\draw[aLoss] (s_fpn.north) -- (hint_loss.south);
+
+% ---- RPN and RoI ----
+\node[trainable, minimum width=13mm] (rpn) at (77,18.5) {RPN\\Module};
+\draw[aData] (s_fpn.east) -- (rpn.west);
+\node[token] (roi) at (89,18.5) {};
+\node[lbl, inner sep=0pt] at ([yshift=-0.4mm]roi.center) {RoI};
+\draw[aData] (rpn.east) -- (roi.west);
+\coordinate (fpn_bypass) at (61.5,10.5);
+\draw[aData] (s_fpn.south) -- (fpn_bypass) -| (roi.south);
+\node[junction] (roi_split) at (95,18.5) {};
+\draw[aData, -] (roi.east) -- (roi_split);
+
+% ---- decoupled heads ----
+\node[trainable, minimum width=13.5mm] (fc_head) at (105,34) {FC Head};
+\node[trainable, minimum width=13.5mm] (conv_head) at (105,18.5) {Conv\\Head};
+\draw[aData] (roi_split) |- (fc_head.west);
+\draw[aData] (roi_split) -- (conv_head.west);
+\node[loss, minimum width=13.5mm] (triplet) at (105,47) {Triplet\\Loss};
+\draw[aLoss] (fc_head.north) -- (triplet.south);
+
+% ---- outputs ----
+\node[outsq] (cls_out) at (116.5,34) {};
+\node[lbl, right=0.6mm of cls_out] {$p_i(c)$};
+\draw[aData] (fc_head.east) -- (cls_out.west);
+\node[outsq] (box_out) at (116.5,18.5) {};
+\node[lbl, right=0.6mm of box_out] {$b_i$};
+\draw[aData] (conv_head.east) -- (box_out.west);
+
+% ---- containers ----
+\begin{scope}[on background layer]
+  \node[group, fit=(t_back)(t_fpn)] (cont_t) {};
+  \node[group, fit=(s_back)(s_fpn)(rpn)(roi)(fpn_bypass)] (cont_s) {};
+  \node[group, fit=(fc_head)(conv_head)(triplet)] (cont_h) {};
+\end{scope}
+\node[grouptitle, anchor=south west] at (cont_t.north west) {Teacher Stream};
+\node[grouptitle, anchor=south west] at (cont_s.north west) {Student Stream};
+\node[grouptitle, anchor=south west] at (cont_h.north west) {Decoupled Heads};
+
+% ---- legend ----
+\node[legend] at (63.5,3.6) {\LegFrozen\LegSep\LegTrainable\LegSep\LegDataFlow\LegSep\LegLoss\LegSep\LegDefect};
+\end{tikzpicture}
+\end{document}

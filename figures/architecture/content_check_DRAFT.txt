@@ -1,0 +1,4 @@
+== fig2_proposed_extreme_rcnn  127.00 x 61.90 mm | text 7.97 pt, scripts 7.07 pt, smallest 7.07 | thinnest stroke 0.5 pt | fonts ['CMMI7', 'CMMI8', 'CMR8', 'LMRoman8-Bold', 'LMRoman8-Regular']
+   words missing {} | added {}
+   arrows old 17 new 17 | missing [] | added [] | tip removed [['data', 'synth', 'split_syn', 'no tip'], ['data', 'roi', 'roi_split', 'no tip']]
+   overlaps [] | crossing [] | off-page text [] drawings 0 | close boxes [1.74, 2.2, 2.5, 2.17]
