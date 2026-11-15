@@ -12,3 +12,4 @@ Resume with /fig:resume-project and /fig:status (memory: figure-memory/ in this 
 - /fig:status: memory initialised (figure-memory/), dashboard status_stageA_DRAFT.json (no prior runs).
 - Stage B: PLAN.md, STYLE_SPEC.md, PROVENANCE.md, figref.tex (+ figref_v3.tex loader). Environment probed read-only; TikZ stack.
 - Stage C: Fig. 2 pilot redrawn (role styles); 1 refinement (FPN slabs moved behind-right so input arrows stay clear); QC PASS (7.07 bp text, 0.498 bp lines, words identical, text layer clean); before_after/fig2_*.png.
+- Stage D: Fig. 2 integrated in manuscript_r15_DRAFT; Tectonic + pdfLaTeX 48 pp, labels unchanged, integrity PASS, text layer clean, no leftovers; Overleaf r15 rebuilt.
