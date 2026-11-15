@@ -74,7 +74,7 @@ Compared with the Tectonic PDF that the layout rounds verified (`pdflatex_layout
 
 The class sets `\hfuzz=\maxdimen`, so the log never reports an overfull line in either engine. The margin check above was therefore made on the rendered pages, not from the log.
 
-The Tectonic build still passes: 48 pages, 0 undefined references, numbering unchanged, value-integrity script PASS, Tables 6-13 and Figs. 12-16 byte-identical (`integrity_after_D3_fig10.txt`, `integrity_after_D1D2.txt`). The Tectonic PDF differs from its previous build on page 13 only (the rebuilt Fig. 4) and on pages 22 and 42 (the two captions).
+The Tectonic build still passes: 48 pages, 0 undefined references, numbering unchanged, value-integrity script PASS, Tables 6-13 and Figs. 12-16 byte-identical (`integrity_after_D3_fig10.txt`, `integrity_after_D1D2.txt`). Compared with its build before D1 and D2, the Tectonic PDF differs on page 13 only (the rebuilt Fig. 4). D3 changed the two captions, on pages 22 and 42; I did not run a page comparison for that step.
 
 ## 5. Notation rename (Option B): what I need before I can start
 
