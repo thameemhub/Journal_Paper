@@ -10,7 +10,7 @@ Statistics: mean and sample standard deviation (n-1) over all seeds present in t
 - 17 of the 20 mean ± std cells in Table 11 do not match the raw file. Only V0, V1 and V2 FNR_def and all Params match.
 - The table's bold row (V4 best everywhere) is not supported by the raw file. Raw nAP50: V0 0.887 ± 0.021 is higher than V4 0.882 ± 0.096; raw mAP50: V0 0.946 is higher than V4 0.933; raw bAP50: V0 0.986 is the highest. V4 has the lowest raw FNR_def (0.119 ± 0.109, i.e. 0/28, 6/28 and 4/28 per seed), with a large spread.
 - The V0 base value 0.986 (raw) vs 0.952 (table) is the change already recorded in the project's AUDIT.md as calibration.
-- Seed 0 of V4 misses 0 of 28 defects (FNR 0.0%), not 1 of 28 (3.6%) as the text says (Sections 7, 8, 12 and the Fig. 15 caption).
+- Seed 0 of V4 misses 0 of 28 defects (FNR 0.0%), not 1 of 28 (3.6%) as the text says (Sections 7, 8, 12 and the Fig. 13 caption).
 - 31 sentences quote Table 11 numbers (list at the end). Many of the same numbers are also in Table 6 (main comparison, out of scope here), so changing Table 11 alone would leave Table 6 and these sentences inconsistent. This needs your decision before Step 2.
 - Pages marked "?" could not be located automatically: 04:320 "The baseline misses 17.9%..." is in the Fig. 10 caption on p. 22; 07:83 is on p. 30; 07:115 (Meta R-CNN 82.6%) is on p. 31.
 
