@@ -81,6 +81,10 @@ APPROVED_REMOVED_LENGTHS = [
     ('main_ijprai_rewritten.tex', Counter({'10': 4, '1.15': 3, '0': 6, '3.7': 3, '14': 2}),
      'layout round 5: manual biography minipages replaced by the class \\biophoto macro '
      '(\\vspace*{10pt}, \\baselineskip=10pt x3, 1.15in x3, \\vspace{0pt} x6, 3.7in x3, \\vspace*{14pt} x2)'),
+    ('sections_rewritten/04_proposed_methodology.tex', Counter({'1': 1}),
+     'round 12 Step 2, author-approved 2026-11-15: Section 4.3 rewritten as prose; the bold item title '
+     '"Training Schedule (1-Stage to Staged AdamW)" became "The baseline trains in a single stage". '
+     'The C1-C7 labels are not counted as numbers by verify.numbers'),
 ]
 
 ok = True
