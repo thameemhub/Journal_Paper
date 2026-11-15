@@ -19,6 +19,7 @@ TAG = TAG.split('=', 1)[1]
 names = [a for a in sys.argv[1:] if not a.startswith('--')]
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 env = dict(os.environ, PATH=BIN + os.pathsep + os.environ['PATH'])
+os.environ['PYTHONIOENCODING'] = 'utf-8'
 fails = []
 
 
@@ -137,11 +138,15 @@ for lbl, a, b in [('tectonic', os.path.join(OLD, 'build_rewritten', 'main_ijprai
 hits = []
 for p in glob.glob(os.path.join(M, 'sections_rewritten', '*.tex')) + glob.glob(os.path.join(SRC, '*.tex')) + [os.path.join(M, 'main_ijprai_rewritten.tex')]:
     s = open(p, encoding='utf-8', errors='replace').read()
+    s = re.sub(r'\\definecolor\{[^}]*\}\{HTML\}\{[0-9A-F]{6}\}', '', s)   # hex colours
+    s = re.sub(r'C2 through C5|C1(--|\u2013)C5', '', s)                   # ResNet stage names (paper content)
+    s = s.replace(r'\newcommand{\todo}', '')                             # macro definition, no uses
     for pat in [r'(?<![A-Za-z\\])C[1-7](?![0-9])', r'\\todo', r'(?<!\\t)extit']:
         hits += ['%s:%s' % (os.path.basename(p), m.group(0)) for m in re.finditer(pat, s)]
 for pdf in (tpdf, PPDF):
     t = ''.join(pg.get_text() for pg in fitz.open(pdf))
-    hits += ['%s:%s' % (os.path.basename(pdf), m) for m in re.findall(r'\bC[1-7]\b|\\todo|extit', t)]
+    t = re.sub(r'C2\s+through\s+C5|C1–C5', '', t)
+    hits += ['%s:%s' % (os.path.basename(pdf), m) for m in re.findall(r'\bC[1-7]\b|\\todo|extit|TODO:', t)]
 print('leftover C1-C7 / \\todo / extit:', hits or 'none')
 if hits:
     fails.append('leftovers')
