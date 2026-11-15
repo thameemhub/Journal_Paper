@@ -28,3 +28,20 @@ The skill scan found 8 sentences with AI-writing tells in the prose, skipping eq
 Left as written:
 - **Section 2.1, "substantially outperformed":** this reports a cited result.
 - **The new "substantially" in Section 4.4:** it keeps the original strength of the claim.
+
+## Approved items applied (2026-11-15, your "approve")
+
+Applied exactly as proposed in `layout_rounds/round13_figures_2026-11-15/F_ITEMS_FOR_APPROVAL_DRAFT.md`, main variants:
+
+| Item | Where | Change |
+|---|---|---|
+| F4 | Fig. 1 caption | deleted "Snowflake icons mark modules frozen during Stage~2 adaptation; flame icons mark trainable predictors." |
+| F5 | Fig. 8 caption | "..., the student backbone at fractional rate (0.1×), and leave the teacher completely frozen (0×)." → "... and the student backbone at fractional rate (0.1×); the teacher, not shown, stays frozen (0×)." |
+| F5 | Fig. 10 caption | "..., confidence threshold calibration (γ*_conf = 0.60), and the proposed inline conveyor deployment with pneumatic fail-safe actuation." → "..., calibration, line deployment and production audit." |
+| F8 | Fig. 2 caption | "a TwoMLP classification head" → "an FC classification head (TwoMLP)" |
+| F11 | Section 4.9 | the flame icon → "(orange boxes)"; the two snowflake icons → "(double outline)" |
+| F6 | Fig. 6(b) | Feature Loss now points into ⊗ (multiplied by the Base Gate), ⊗ into Hint Loss; arrow added from **F**^S − **F**^T into ⊖. Same blocks, labels and numbers; λ_d = 10.0 stays in the Hint Loss box |
+
+**Not applied:** F1 (Fig. 17 speed), because no speed was given.
+
+**Integrity exception added for the copy:** removed number tokens "0.60" (Fig. 10 caption), "2" ("Stage~2" in the deleted Fig. 1 sentence) and "0.08" ×3 (sizes of the removed icon macros).

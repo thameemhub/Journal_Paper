@@ -4,3 +4,5 @@
 - Stage 4a: manuscript_r14_DRAFT created (copy of manuscript incl. its git history); Fig. 2 source and PDF replaced by arch_overview
 - Stage 4 done: copy built (Tectonic + pdfLaTeX, 48 pp), integrity PASS, text-layer clean, manuscript_r14_DRAFT/main_ijprai_rewritten_pdflatex_r14_DRAFT_2026-11-15.pdf, overleaf_upload_r14_DRAFT, CHANGES_DRAFT.md, ARCHIVE_LOG.md
 - Stage 5 (optional) not started: budget kept for the final report
+- Humanizer pass: 7 sentences, rebuilt, integrity PASS; draft main_ijprai_rewritten_pdflatex_r14b_DRAFT_2026-11-15.pdf; overleaf_upload_r14b_DRAFT
+- Approved items F4 F5 F8 F11 F6 applied; draft main_ijprai_rewritten_pdflatex_r14c_DRAFT_2026-11-15.pdf; overleaf_upload_r14c_DRAFT
