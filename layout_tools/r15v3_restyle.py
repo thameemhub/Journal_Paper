@@ -22,6 +22,13 @@ RULES = {
         (r'\node[outsq] (cls_out)', r'\node[outtag, fill=outOrange] (cls_out)'),
         (r'\node[outsq] (box_out)', r'\node[outtag, fill=outGreen] (box_out)'),
     ],
+    # r15 decision 1: layout-only fixes (no content change)
+    'fig_supp3a_triplet_before': [
+        (r'node[lbl, above, sloped] {$D_{ap}$}', r'node[lbl, above=1.4mm, sloped] {$D_{ap}$}'),
+    ],
+    'fig1_pipeline_overview': [
+        (r'\node[losslbl, anchor=south] at (50.5,31) {Fail:', r'\node[losslbl, anchor=south east] at (86.5,31) {Fail:'),
+    ],
 }
 OT, OG = 'outtag, fill=outOrange', 'outtag, fill=outGreen'
 ROLE = {   # node name -> new role key (STYLE_SPEC.md table); nodes not listed keep their key (redefined in figref.tex)
