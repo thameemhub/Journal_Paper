@@ -4,9 +4,9 @@ Date: 2026-11-15. Folder: `C:\Journal_Paper\overleaf_upload_r15_DRAFT` (49 files
 
 Upload the folder as it is and keep the sub-folders. On Overleaf set the compiler to **pdfLaTeX** and the main document to `main_ijprai_rewritten.tex`.
 
-**Test compile of this folder alone (pdfLaTeX, TeX Live 2026):** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on main_ijprai_rewritten.pdf (48 pages, 1847345 bytes).
+**Test compile of this folder alone (pdfLaTeX, TeX Live 2026):** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on main_ijprai_rewritten.pdf (48 pages, 1847354 bytes).
 
-**Same test with the job name `output`, as on Overleaf:** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on output.pdf (48 pages, 1847345 bytes).
+**Same test with the job name `output`, as on Overleaf:** exit 0 | errors 0 | undefined references or citations 0 | missing files 0 | Output written on output.pdf (48 pages, 1847354 bytes).
 
 The journal class reads the biography photos from a folder named after the compile job. Overleaf names the job `output`, so the three photos are in the folder twice: in `main_ijprai_rewritten/` and in `output/`.
 
@@ -53,7 +53,7 @@ The journal class reads the biography photos from a folder named after the compi
 | `figures/ext_confusion_A_full_data.png` | 47302 | `5fb2f1f1c4f4` | figure |
 | `figures/ext_confusion_B_V4_Extreme_RCNN_K10.png` | 50781 | `1237f4be17a1` | figure |
 | `figures/fig1_faster_rcnn_baseline.pdf` | 112394 | `d65ad25ceb2a` | figure |
-| `figures/fig1_pipeline_overview.pdf` | 95659 | `4b98dea4bf9e` | figure |
+| `figures/fig1_pipeline_overview.pdf` | 95661 | `1b3e4b9ecfd0` | figure |
 | `figures/fig2_proposed_extreme_rcnn.pdf` | 115034 | `2c3464a10c62` | figure |
 | `figures/fig3_change_map.pdf` | 57571 | `8608cd4cbb2c` | figure |
 | `figures/fig3_loss_flow.pdf` | 109074 | `bc7076d9678a` | figure |
@@ -65,7 +65,7 @@ The journal class reads the biography photos from a folder named after the compi
 | `figures/fig_supp1b_head_reg.pdf` | 68780 | `bb3e077849d6` | figure |
 | `figures/fig_supp2a_hint_extract.pdf` | 61394 | `7cb3558c4727` | figure |
 | `figures/fig_supp2b_hint_loss.pdf` | 113088 | `71831b9b8228` | figure |
-| `figures/fig_supp3a_triplet_before.pdf` | 51146 | `e33317703db9` | figure |
+| `figures/fig_supp3a_triplet_before.pdf` | 51149 | `b886566ab8f1` | figure |
 | `figures/fig_supp3b_triplet_after.pdf` | 86647 | `70348681996a` | figure |
 | `figures/fig_supp4a_synth_perturb.pdf` | 109992 | `7483b75e18ac` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |
 | `figures/fig_supp4b_synth_canvas.pdf` | 102231 | `8892994b4d79` | figure (Fig. 4, rebuilt with pdfLaTeX on 2026-11-15) |

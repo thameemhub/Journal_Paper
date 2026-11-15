@@ -139,3 +139,21 @@ Before = the figure currently in manuscript_r15_DRAFT (for Fig. 2: the v3 pilot 
 - Journal (/fig:verify-journal, IJPRAI): vector PDFs, all fonts embedded (no Type 3), text >= 7 pt, widths 127 / 60.96 mm within the 5 in text width. IJPRAI artwork rules were not re-fetched online in this run (unverified target in the suite memory).
 - Grayscale: *_grayscale_DRAFT.png per figure; roles stay separable by shape (trapezoid, slabs, pentagon, tags) and line style (double, dashed).
 - Known, unchanged layout items: Fig. 7a "Dap" label close to its arrow; Fig. 9 one crossing (F12, accepted); Fig. 10 dashed Fail line passes through "Adaptation".
+
+## r15 decision 1: layout fixes (Fig. 7a D_ap label, Fig. 10 Fail label)
+
+## Fig. 7a (fig_supp3a_triplet_before)
+
+- Size: 60.96 x 43.10 mm. Smallest text: 7.07 bp. Thinnest stroke: 0.498 bp (0.498 bp = 0.5 TeX pt; arrow tips excluded).
+- Content checklist: 15 words before, 15 after; missing none; added none. Every block label, number and symbol of the old figure is present.
+- Arrows and blocks: same TikZ \draw and \node commands as the previous source; only style keys changed (see r15v3_restyle.py rules).
+- Text layer: clean. Grayscale: fig_supp3a_triplet_before_grayscale_DRAFT.png (roles differ by shape and outline as well as tone).
+- Result: PASS
+
+## Fig. 10 (fig1_pipeline_overview)
+
+- Size: 127.00 x 56.00 mm. Smallest text: 7.07 bp. Thinnest stroke: 0.498 bp (0.498 bp = 0.5 TeX pt; arrow tips excluded).
+- Content checklist: 64 words before, 64 after; missing none; added none. Every block label, number and symbol of the old figure is present.
+- Arrows and blocks: same TikZ \draw and \node commands as the previous source; only style keys changed (see r15v3_restyle.py rules).
+- Text layer: clean. Grayscale: fig1_pipeline_overview_grayscale_DRAFT.png (roles differ by shape and outline as well as tone).
+- Result: PASS
