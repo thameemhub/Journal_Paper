@@ -1,0 +1,1 @@
+- Stage 1: figref.tex written (reference image absent, Reddit blocked; default pattern used).
