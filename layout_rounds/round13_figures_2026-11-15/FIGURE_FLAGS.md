@@ -1,0 +1,16 @@
+# Figure flags (content questions; nothing changed)
+
+Round 13, draft of 2026-11-15. Content is frozen, so none of these items will be changed without your decision. They are listed so that the redraw can follow your answer.
+
+| # | Figure | What I found | Why it matters | Options |
+|---|---|---|---|---|
+| F1 | Fig. 17 | "Conveyor Line 600 BPM (1.2 m/s)" in the figure; the text (Sections 4.10 and 10.1) gives 1.5 m/s and the range 1.5-2.5 m/s | Figure and text disagree (known item T4 in `TABLE_FLAGS.md`) | keep as is / change the figure to 1.5 m/s / change the text |
+| F2 | Figs. 4-7 | Each panel has a title inside the graphic that repeats its subcaption (for example "TwoMLP Classification Branch" above subcaption "(a) TwoMLP Classification Branch") | The same words appear twice; journals usually keep only the subcaption | keep / remove the in-graphic titles |
+| F3 | Figs. 1, 2, 8, 10, 11, 17 | Legend entries that do not occur in the figure: "Loss Link" and "Defect Box" (Fig. 1); "Defect Box" (Fig. 2); "Frozen", "Trainable", "Pairwise Metric", "Defect Box" (Figs. 8, 11, 17); "Trainable", "Pairwise Metric", "Defect Box" (Fig. 10) | A legend should explain only what is shown | keep / remove the unused entries / one shared legend for the whole paper |
+| F4 | Fig. 1 | The caption says "Snowflake icons mark modules frozen during Stage 2 adaptation; flame icons mark trainable predictors". The figure has no snowflake at all, and the legend has only a flame ("Trainable"), which no block carries | Caption and figure disagree | add the icons to the blocks named in the caption / change the caption |
+| F5 | Figs. 8, 10 | The caption names elements the figure does not show: Fig. 8, "leave the teacher completely frozen (0×)" (no teacher in the figure); Fig. 10, "confidence threshold calibration (γ*_conf = 0.60)" and "pneumatic fail-safe actuation" (Phase 5 is "Calibration" without the value; no actuation block) | Caption and figure disagree | keep / edit the caption / add the items to the figure |
+| F6 | Fig. 6b | **F**^S − **F**^T stands beside the ⊖ circle with no arrow into it; Feature Loss points down into Hint Loss while the gate result ⊗ points up into it, so the order "difference, norm, gate, weight" is not clear | The drawn flow may not match Eq. (15) | keep / ask me to propose a corrected flow for your review |
+| F7 | Fig. 11 | "Fixed Seeds" is drawn as a red dashed arrow, the style the legend calls "Loss / Distill" | The arrow style says "loss", but the meaning is "same seeds" | keep / give it its own style and legend entry |
+| F8 | Fig. 2 | The caption names "a TwoMLP classification head"; the figure labels the block "FC Head" | Different names for one block | keep / align the label or the caption |
+| F9 | Fig. 9 | No block carries a frozen or trainable icon, yet the legend explains both | The legend cannot be matched to the figure | keep / add icons to the blocks / remove those legend entries |
+| F10 | Figs. 2, 5 | Arrows of zero length because boxes touch or overlap (Conv Head → *b_i* in Fig. 2; FC1 → FC2 and Conv-4 → Flatten & Linear FC in Fig. 5). Only a head that looks reversed is visible | Not a content change: the source direction is clear, and the redraw will give these arrows length. Listed so you know the arrows exist | none needed |
