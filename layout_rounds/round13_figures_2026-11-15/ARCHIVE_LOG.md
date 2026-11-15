@@ -42,3 +42,14 @@ Old figure sources and PDFs moved to `C:\Journal_Paper\archive_old\figures_befor
 | `manuscript\figures\fig3_loss_flow.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig3_loss_flow.pdf` | 111813 | `6ff9978039c4` |
 | `manuscript\figures\src\fig_supp5_training_schedule.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig_supp5_training_schedule.tex` | 5533 | `465f6fbfb8c1` |
 | `manuscript\figures\fig_supp5_training_schedule.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig_supp5_training_schedule.pdf` | 17727 | `5c1db06b063a` |
+
+## Batch 3: Figs. 10, 11, 17 (6 files)
+
+| From | To | Bytes | SHA-256 (first 12) |
+|---|---|---|---|
+| `manuscript\figures\src\fig1_pipeline_overview.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig1_pipeline_overview.tex` | 3763 | `982491d9e888` |
+| `manuscript\figures\fig1_pipeline_overview.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig1_pipeline_overview.pdf` | 97558 | `ea70b395fda2` |
+| `manuscript\figures\src\fig5_dataset_splits.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig5_dataset_splits.tex` | 3687 | `af5757599556` |
+| `manuscript\figures\fig5_dataset_splits.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig5_dataset_splits.pdf` | 110127 | `ef182f5a3f55` |
+| `manuscript\figures\src\fig6_deployment_pipeline.tex` | `archive_old\figures_before_round13_2026-11-15\src\fig6_deployment_pipeline.tex` | 3822 | `0c82b80f8170` |
+| `manuscript\figures\fig6_deployment_pipeline.pdf` | `archive_old\figures_before_round13_2026-11-15\pdf\fig6_deployment_pipeline.pdf` | 99290 | `3c0384c6ba3b` |
