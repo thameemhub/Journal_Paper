@@ -1,0 +1,61 @@
+=== labels pdfLaTeX r13 -> r14
+labels 98 98 | only in one file: []
+numbers that differ: []
+pages that differ: []
+=== labels Tectonic r13 -> r14
+labels 98 98 | only in one file: []
+numbers that differ: []
+pages that differ: []
+=== page render pdfLaTeX r13 -> r14
+pages 48 48
+pages with rendering differences (>32/255 at 100 dpi): 1, pixels 1892
+   page 9: 1892 px, bbox(pt) (124, 190, 358, 285)
+pages with different word sequence: 0
+=== integrity (copy)
+11:M = r'C:\Journal_Paper\manuscript'
+13
+RESULT: PASS
+=== protected sources identical to manuscript
+same ws-ijprai.cls
+same ws-ijprai.bst
+same references.bib
+same main_ijprai_rewritten.tex
+sections identical
+=== text layer
+after: working/r14_pdflatex/main_ijprai_rewritten.pdf
+  white                  0 []
+  invisible              0 []
+  transparent            0 []
+  under 3 pt             0 []
+  off page               0 []
+  replacement U+FFFD     0 []
+  private use            0 []
+  tab or control         0 []
+  command fragment       0 []
+  page could not be read 0 []
+  non-ASCII characters new in the after PDF: {}
+  non-ASCII characters no longer present:     {}
+  before, for comparison: tab or control 0, replacement 0, under 3 pt 0
+after: manuscript_r14_DRAFT/build_rewritten/main_ijprai_rewritten.pdf
+  tab or control         8 [(16, '0xd'), (16, '0xd'), (16, '0xd'), (16, '0xd'), (16, '0xd'), (16, '0xd'), (27, '0x12'), (27, '0x13')]
+  page could not be read 0 []
+  non-ASCII characters new in the after PDF: {}
+  non-ASCII characters no longer present:     {}
+  before, for comparison: tab or control 8, replacement 0, under 3 pt 0
+=== leftovers
+63
+working C1-C7: 6 todo: 0 extit: 0
+manuscript_r14_DRAFT C1-C7: 6 todo: 0 extit: 0
+=== integrity run on the copy
+11:M = r'C:\Journal_Paper\manuscript_r14_DRAFT'
+13
+RESULT: PASS
+=== leftovers in source (C-labels, todo calls, broken extit)
+0
+=== C1-C7 tokens in PDF text (context)
+ p8 es from four residual stages (C2 through C5), which 
+ p8 r residual stages (C2 through C5), which the FPN fus
+ p21 er to |C|+1 classes; unfreeze C1–C5, FPN, RPN, RoI h
+ p21 to |C|+1 classes; unfreeze C1–C5, FPN, RPN, RoI head
+ p33 all backbone residual stages (C1–C5), FPN lateral la
+ p33  backbone residual stages (C1–C5), FPN lateral layer

@@ -1,0 +1,34 @@
+Baseline commit: 9075888
+Running-text numbers: 
+  main_ijprai_rewritten.tex: approved removal of layout lengths only (layout round 5: manual biography minipages replaced by the class \biophoto macro (\vspace*{10pt}, \baselineskip=10pt x3, 1.15in x3, \vspace{0pt} x6, 3.7in x3, \vspace*{14pt} x2))
+  sections_rewritten/04_proposed_methodology.tex: approved removal of layout lengths only (round 12 Step 2, author-approved 2026-11-15: Section 4.3 rewritten as prose; the bold item title "Training Schedule (1-Stage to Staged AdamW)" became "The baseline trains in a single stage". The C1-C7 labels are not counted as numbers by verify.numbers)
+Table cells:
+  tab:head_layer_config: 12 rows, cells IDENTICAL
+  tab:dataset_counts: 8 rows, cells IDENTICAL
+  tab:box_scale_stats: 6 rows, cells IDENTICAL
+  tab:related_datasets: 11 rows, cells IDENTICAL
+  tab:cross_dataset_specs: approved cell change applied ([('Licence', 'License')])
+  tab:cross_dataset_specs: 9 rows, cells IDENTICAL
+  tab:main_comparison: 18 rows, cells IDENTICAL
+  tab:kshot_progression: 9 rows, cells IDENTICAL
+  tab:per_class_metrics: 8 rows, cells IDENTICAL
+  tab:per_seed_extreme: 9 rows, cells IDENTICAL
+  tab:cross_dataset_transfer: 8 rows, cells IDENTICAL
+  tab:ablation_matrix: 6 rows, cells IDENTICAL
+  tab:confusion_matrices: 27 rows, cells IDENTICAL
+  tab:speed_benchmark: 7 rows, cells IDENTICAL
+Frozen tables/figures (Tables 6-13, Figs 12-16):
+  tab:main_comparison: byte-identical
+  tab:kshot_progression: byte-identical
+  tab:per_class_metrics: byte-identical
+  tab:per_seed_extreme: byte-identical
+  tab:cross_dataset_transfer: byte-identical
+  fig:kshot_progression: byte-identical
+  tab:ablation_matrix: byte-identical
+  fig:fnr_ablation: byte-identical
+  tab:confusion_matrices: byte-identical
+  fig:confusion_plots: byte-identical
+  fig:qualitative_shaded: byte-identical
+  fig:qualitative_overlay: byte-identical
+  tab:speed_benchmark: byte-identical
+RESULT: PASS
