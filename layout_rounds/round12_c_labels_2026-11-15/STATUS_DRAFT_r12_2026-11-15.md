@@ -60,7 +60,7 @@ Items marked "checked 2026-11-15" were re-run today (`layout_tools/status_checks
 | 17 | Overleaf upload folder | **DONE** | 49 files, rebuilt in round 11, compiles under the job names `main_ijprai_rewritten` and `output` |
 | 19 | Algorithm 1 line 2 agrees with Section 6.1 | **DONE** | Round 11: "MS COCO pre-trained ... (see the Potential Representation Leakage Disclosure in Section 6.1)". Still two lines |
 | 20 | No C1-C7 change labels in text or figures | **DONE** | Round 12, manuscript `33366fd` and `eae19a3`: Section 4.3 rewritten as prose ("Differences from the Baseline"), Section 4.2 and the Fig. 2 and Fig. 3 captions reworded, markers removed from Figs. 2 and 3, the "Cn Change Marker" legend entry removed from Figs. 2, 3, 8, 10, 11 and 17. 0 labels left in the source text and in both PDFs |
-| 21 | Unused marker styles removed from `figstyle.tex` | **NOT DONE (diff waiting for your review)** | `round12_c_labels_2026-11-15\figstyle_marker_styles_DIFF_DRAFT.txt`. No figure uses them; removing them changes no figure |
+| 21 | Unused marker styles removed from `figstyle.tex` | **DONE** | Approved 2026-11-15 and applied as reviewed (manuscript commit after `eae19a3`). The six figures rebuild pixel-identical (`figstyle_styles_removed_figures_check.txt`) |
 | 18 | Compiled on Overleaf itself | **UNKNOWN** | Not done by me. Tested locally with pdfLaTeX (TeX Live 2026) only |
 
 ## Content questions still open
@@ -86,8 +86,8 @@ Counts are from the files as they stood on 2026-11-09 and 2026-11-11. I did not 
 
 | | Count |
 |---|---|
-| DONE | 19 |
-| NOT DONE | 12 |
+| DONE | 20 |
+| NOT DONE | 11 |
 | UNKNOWN | 5 |
 
 Layout, format and text layer: finished, apart from the protected tables. Not ready to submit because of B1 and B3 to B6, and B1 is the largest.

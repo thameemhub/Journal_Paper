@@ -126,3 +126,11 @@ The text in the file is the approved draft with "but spatially critical" cut, ch
 `STATUS_DRAFT_r12_2026-11-15.md` (19 DONE, 12 NOT DONE, 5 UNKNOWN) and `BLOCKERS_FOR_AUTHORS_DRAFT_r12_2026-11-15.md`. The earlier files are unchanged. B1 and B3 to B9 stay open; round 12 closed none of them.
 
 **Waiting for you:** the three figure answers, and approval of the marker-style diff.
+
+## 12. After your approval (2026-11-15)
+
+You approved. I read this as yes to the three figure questions and approval of the marker-style diff.
+
+- The diff was applied exactly as reviewed (`figstyle_marker_styles_APPLIED.txt` is identical to the reviewed diff). No source uses the removed styles or colours.
+- The six figures were rebuilt from the cleaned style file in a scratch folder: all six are pixel- and text-identical to the figures in the manuscript (`figstyle_styles_removed_figures_check.txt`). So the draft PDF and the Overleaf folder (which does not contain `figstyle.tex`) need no rebuild and stay current.
+- `STATUS_DRAFT_r12_2026-11-15.md`, item 21, is now DONE (20 DONE, 11 NOT DONE, 5 UNKNOWN). The blockers are unchanged.
