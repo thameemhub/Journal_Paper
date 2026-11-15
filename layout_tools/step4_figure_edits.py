@@ -102,8 +102,38 @@ def marker_style_block(s):
     return out
 
 
+STYLE_COLOURS = E['figstyle.tex'][0]  # the two marker-only colour definitions
+E['figstyle.tex'] = E['figstyle.tex'][1:]
+
 if __name__ == '__main__':
+    # modes: check | apply (everything) | apply-figures (everything except removing the unused marker styles and
+    # colours from figstyle.tex) | styles-diff (print the style removal as a diff, write nothing) | apply-styles
+    import difflib
     root, mode = sys.argv[1], sys.argv[2]
+    if mode in ('styles-diff', 'apply-styles'):
+        p = os.path.join(root, 'figstyle.tex')
+        data = open(p, 'rb').read().decode('utf-8')
+        crlf = '\r\n' in data
+        s0 = data.replace('\r\n', '\n')
+        users = [f for f in os.listdir(root) if f.endswith('.tex') and f != 'figstyle.tex'
+                 and re.search(r'change_marker|cMarkerFill|cMarkerText', open(os.path.join(root, f), encoding='utf-8').read())]
+        print('other files in %s that use the marker styles or colours: %s' % (root, users or 'none'))
+        assert not users
+        s = s0
+        assert s.count(STYLE_COLOURS[0]) == 1
+        s = s.replace(STYLE_COLOURS[0], STYLE_COLOURS[1], 1)
+        for m in sorted(marker_style_block(s), key=lambda m: -m.start()):
+            s = s[:m.start()] + s[m.end():]
+        s, k = re.subn(r'\n[ \t]*% Change Marker: 4\.5mm\n[ \t]*% Shared look for both marker sizes:[^\n]*'
+                       r'\n[ \t]*% The disc radius is set by[^\n]*\n[ \t]*% 0\.5pt outline is kept inside[^\n]*'
+                       r'\n[ \t]*% = half the line width puts the anchors[^\n]*(?=\n)', '', s)
+        assert k == 1
+        assert 'change_marker' not in s and 'cMarkerFill' not in s and 'cMarkerText' not in s
+        sys.stdout.writelines(difflib.unified_diff(s0.splitlines(True), s.splitlines(True), 'figstyle.tex (now)', 'figstyle.tex (proposed)'))
+        if mode == 'apply-styles':
+            open(p, 'wb').write((s.replace('\n', '\r\n') if crlf else s).encode('utf-8'))
+            print('written', p)
+        sys.exit(0)
     for f, edits in E.items():
         p = os.path.join(root, f)
         data = open(p, 'rb').read().decode('utf-8')
@@ -114,7 +144,9 @@ if __name__ == '__main__':
             print('%-32s %-70s %d' % (f, a.split('\n')[0][:70], n))
             assert n == 1, (f, a[:80])
             s = s.replace(a, b, 1)
-        if f == 'figstyle.tex':
+        if f == 'figstyle.tex' and mode in ('check', 'apply'):
+            assert s.count(STYLE_COLOURS[0]) == 1
+            s = s.replace(STYLE_COLOURS[0], STYLE_COLOURS[1], 1)
             for m in marker_style_block(s):
                 assert m, 'marker style not found'
                 print('%-32s remove style block: %s' % (f, m.group(0).strip().split('\n')[0]))
@@ -128,5 +160,5 @@ if __name__ == '__main__':
             assert 'change_marker' not in s and 'cMarkerFill' not in s and 'cMarkerText' not in s
         left = re.findall(r'change_marker|\\textsf\{C[1-7n]\}|Change Marker|\bC[1-7]\b', s)
         print('%-32s left after edit: %s' % (f, left))
-        if mode == 'apply':
+        if mode in ('apply', 'apply-figures'):
             open(p, 'wb').write((s.replace('\n', '\r\n') if crlf else s).encode('utf-8'))
