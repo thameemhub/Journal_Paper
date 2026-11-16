@@ -1,0 +1,15 @@
+figure,series,x,mean,std,source_key
+12,frcnn,1,0.397,0.060,T7/frcnn/K1/nAP50
+12,frcnn,5,0.677,0.030,T7/frcnn/K5/nAP50
+12,frcnn,10,0.695,0.017,T7/frcnn/K10/nAP50
+12,frcnn,15,0.704,0.028,T7/frcnn/K15/nAP50
+12,meta,1,0.454,0.235,T7/meta/K1/nAP50
+12,meta,5,0.810,0.084,T7/meta/K5/nAP50
+12,meta,10,0.832,0.025,T7/meta/K10/nAP50
+12,V4,10,0.882,0.096,T7/V4/K10/nAP50
+12,full,-,0.997,,T6/full/nAP50
+13,V0,-,0.179,0.000,T11/V0/FNR (missed 15/84)
+13,V1,-,0.167,0.021,T11/V1/FNR (missed 14/84)
+13,V2,-,0.179,0.036,T11/V2/FNR (missed 15/84)
+13,V3,-,0.179,0.036,T11/V3/FNR (missed 15/84)
+13,V4,-,0.119,0.109,T11/V4/FNR (missed 10/84)

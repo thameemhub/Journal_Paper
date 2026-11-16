@@ -1,0 +1,14 @@
+after: C:\Journal_Paper\manuscript_r21_DRAFT\main_ijprai_rewritten_pdflatex_r21_DRAFT_2026-11-16.pdf
+  white                  0 []
+  invisible              0 []
+  transparent            0 []
+  under 3 pt             0 []
+  off page               0 []
+  replacement U+FFFD     0 []
+  private use            0 []
+  tab or control         0 []
+  command fragment       0 []
+  page could not be read 0 []
+  non-ASCII characters new in the after PDF: {}
+  non-ASCII characters no longer present:     {}
+  before, for comparison: tab or control 0, replacement 0, under 3 pt 0

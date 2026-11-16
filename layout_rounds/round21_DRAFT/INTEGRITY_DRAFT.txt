@@ -1,0 +1,3 @@
+tex files: r20 + 11 logged edits == r21: yes
+changed binary files: ['figures\\fnr_ablation_comparison.png', 'figures\\fsod_kshot_benchmark.png']
+RESULT: PASS
