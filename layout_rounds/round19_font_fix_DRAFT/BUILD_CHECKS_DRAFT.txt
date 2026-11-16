@@ -1,0 +1,21 @@
+pdfLaTeX: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+tectonic: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+fonts before (Journal_Final_Version_paper.pdf): 35 fonts, Type 3: F83 p.14,15,44; F82 p.15 | typewriter: -
+fonts after pdfLaTeX r19: 35 fonts, Type 3: none | typewriter: FXKEDE+LMMono8-Regular, SIASEQ+LMMono10-Regular
+fonts after Tectonic r19: 113 fonts, Type 3: none | typewriter: CAFSZL+LMMono10-Regular-Identity-H, FKPJSN+LMMono8-Regular-Identity-H
+pages before/after: 48 / 48
+extracted text identical to Journal_Final_Version_paper.pdf: True
+pages where any word moved (0.1 pt): [14, 15, 44]
+integrity: exit 0 | RESULT: PASS
+white                  0 []
+invisible              0 []
+transparent            0 []
+under 3 pt             0 []
+off page               0 []
+replacement U+FFFD     0 []
+private use            0 []
+tab or control         0 []
+command fragment       0 []
+non-ASCII characters new in the after PDF: {}
+non-ASCII characters no longer present:     {}
+leftover C1-C7 / \todo / extit / TODO in PDF: none
