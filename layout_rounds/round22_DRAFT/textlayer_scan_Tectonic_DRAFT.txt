@@ -1,0 +1,14 @@
+after: C:\Journal_Paper\manuscript_r22_DRAFT\build_rewritten\main_ijprai_rewritten.pdf
+  white                  0 []
+  invisible              0 []
+  transparent            0 []
+  under 3 pt             0 []
+  off page               0 []
+  replacement U+FFFD     0 []
+  private use            0 []
+  tab or control         8 [(17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (27, '0x12'), (27, '0x13')]
+  command fragment       0 []
+  page could not be read 0 []
+  non-ASCII characters new in the after PDF: {'U+FB00 ﬀ': 8}
+  non-ASCII characters no longer present:     {'U+22C3 ⋃': 1, 'U+221A √': 1}
+  before, for comparison: tab or control 0, replacement 0, under 3 pt 0

@@ -1,0 +1,29 @@
+pdfLaTeX: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+tectonic: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+fonts before (r21 draft): 33 fonts, Type 3: none | typewriter: FXKEDE+LMMono8-Regular, SIASEQ+LMMono10-Regular
+fonts after pdfLaTeX r22: 33 fonts, Type 3: none | typewriter: FXKEDE+LMMono8-Regular, SIASEQ+LMMono10-Regular
+fonts after Tectonic r22: 111 fonts, Type 3: none | typewriter: DDIEWW+LMMono8-Regular-Identity-H, FKPJSN+LMMono10-Regular-Identity-H
+pages before/after: 48 / 48
+extracted text identical to r21 draft: False
+pages where any word moved (0.1 pt): [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+integrity: exit 0 | tex files: r21 + 2 logged edits == r22: yes / changed binary files: ['figures\\ext_confusion_A_full_data.png', 'figures\\ext_confusion_B_V4_Extreme_RCNN_K10.png', 'figures\\fnr_ablation_comparison.png', 'figures\\fsod_kshot_benchmark.png'] / RESULT: PASS
+label numbers changed vs r21 (106 labels): none
+textlayer pdfLaTeX: white                  0 []
+textlayer pdfLaTeX: invisible              0 []
+textlayer pdfLaTeX: transparent            0 []
+textlayer pdfLaTeX: under 3 pt             0 []
+textlayer pdfLaTeX: off page               0 []
+textlayer pdfLaTeX: replacement U+FFFD     0 []
+textlayer pdfLaTeX: private use            0 []
+textlayer pdfLaTeX: tab or control         0 []
+textlayer pdfLaTeX: command fragment       0 []
+textlayer Tectonic: white                  0 []
+textlayer Tectonic: invisible              0 []
+textlayer Tectonic: transparent            0 []
+textlayer Tectonic: under 3 pt             0 []
+textlayer Tectonic: off page               0 []
+textlayer Tectonic: replacement U+FFFD     0 []
+textlayer Tectonic: private use            0 []
+textlayer Tectonic: tab or control         8 [(17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (27, '0x12'), (27, '0x13')]
+textlayer Tectonic: command fragment       0 []
+leftover C1-C7 / \todo / extit / TODO in PDF: none
