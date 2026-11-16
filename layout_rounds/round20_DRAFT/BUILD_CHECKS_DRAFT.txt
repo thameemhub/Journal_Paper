@@ -1,0 +1,29 @@
+pdfLaTeX: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+tectonic: exit 0 | pages 48 | errors 0 | undefined 0 | font warnings 0
+fonts before (Journal_Final_Version_paper.pdf): 35 fonts, Type 3: none | typewriter: FXKEDE+LMMono8-Regular, SIASEQ+LMMono10-Regular
+fonts after pdfLaTeX r20: 33 fonts, Type 3: none | typewriter: FXKEDE+LMMono8-Regular, SIASEQ+LMMono10-Regular
+fonts after Tectonic r20: 111 fonts, Type 3: none | typewriter: DDIEWW+LMMono8-Regular-Identity-H, FKPJSN+LMMono10-Regular-Identity-H
+pages before/after: 48 / 48
+extracted text identical to r19 draft: False
+pages where any word moved (0.1 pt): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+integrity: exit 0 | 1. table cells checked: 364 / 2. decimal numbers in 40 rewritten sentences: all equal table values / 3. text outside Tables 6-13 and the logged edits identical: yes / RESULT: PASS
+label numbers changed vs r19 (106 labels): none
+textlayer pdfLaTeX: white                  0 []
+textlayer pdfLaTeX: invisible              0 []
+textlayer pdfLaTeX: transparent            0 []
+textlayer pdfLaTeX: under 3 pt             0 []
+textlayer pdfLaTeX: off page               0 []
+textlayer pdfLaTeX: replacement U+FFFD     0 []
+textlayer pdfLaTeX: private use            0 []
+textlayer pdfLaTeX: tab or control         0 []
+textlayer pdfLaTeX: command fragment       0 []
+textlayer Tectonic: white                  0 []
+textlayer Tectonic: invisible              0 []
+textlayer Tectonic: transparent            0 []
+textlayer Tectonic: under 3 pt             0 []
+textlayer Tectonic: off page               0 []
+textlayer Tectonic: replacement U+FFFD     0 []
+textlayer Tectonic: private use            0 []
+textlayer Tectonic: tab or control         8 [(17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (17, '0xd'), (27, '0x12'), (27, '0x13')]
+textlayer Tectonic: command fragment       0 []
+leftover C1-C7 / \todo / extit / TODO in PDF: none

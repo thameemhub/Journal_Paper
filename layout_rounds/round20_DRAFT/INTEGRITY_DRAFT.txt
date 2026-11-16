@@ -1,0 +1,4 @@
+1. table cells checked: 364
+2. decimal numbers in 40 rewritten sentences: all equal table values
+3. text outside Tables 6-13 and the logged edits identical: yes
+RESULT: PASS

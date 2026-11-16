@@ -58,7 +58,7 @@ for name, p in (('before (Journal_Final_Version_paper.pdf)', REF), ('after pdfLa
 # text and layout against the current paper
 a, b = fitz.open(REF), fitz.open(PDF)
 out.append('pages before/after: %d / %d' % (len(a), len(b)))
-out.append('extracted text identical to Journal_Final_Version_paper.pdf: %s' % ([p.get_text() for p in a] == [p.get_text() for p in b]))
+out.append('extracted text identical to r19 draft: %s' % ([p.get_text() for p in a] == [p.get_text() for p in b]))
 moved = []
 for i in range(min(len(a), len(b))):
     wa = [(round(w[0], 1), round(w[1], 1), w[4]) for w in a[i].get_text('words')]
@@ -67,16 +67,23 @@ for i in range(min(len(a), len(b))):
         moved.append(i + 1)
 out.append('pages where any word moved (0.1 pt): %s' % (moved or 'none'))
 
-# integrity
-ic = open(os.path.join(ROOT, r'working\r14chk\integrity_copy.py'), encoding='utf-8').read().replace('manuscript_r14_DRAFT', 'manuscript_r20_DRAFT')
-icp = os.path.join(ROOT, r'working\r20_integrity_old.py'); open(icp, 'w', encoding='utf-8').write(ic)
-r = subprocess.run([sys.executable, icp], capture_output=True, text=True, cwd=ROOT, env=env)
-out.append('integrity: exit %d | %s' % (r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1]))
+# integrity (adapted for round 20)
+r = subprocess.run([sys.executable, os.path.join(ROOT, r'layout_tools\r20_integrity.py')], capture_output=True, text=True, cwd=ROOT, env=env)
+open(os.path.join(OUT, 'INTEGRITY_DRAFT.txt'), 'w', encoding='utf-8').write(r.stdout + r.stderr)
+out.append('integrity: exit %d | %s' % (r.returncode, ' / '.join((r.stdout + r.stderr).strip().splitlines())))
 
-# text layer
-r = subprocess.run([sys.executable, os.path.join(ROOT, r'layout_tools\r13_textlayer_scan.py'), REF, PDF], capture_output=True, text=True, env=env)
-open(os.path.join(OUT, 'textlayer_scan_DRAFT.txt'), 'w', encoding='utf-8').write(r.stdout + r.stderr)
-out += [l.strip() for l in r.stdout.splitlines() if re.match(r'\s+(white|invisible|transparent|under 3 pt|off page|replacement|private use|tab or control|command fragment|non-ASCII)', l)]
+# numbering of figures, tables, equations, sections against r19 (from the .aux)
+def labels(aux):
+    return dict(re.findall(r'\\newlabel\{([^}]*)\}\{\{([^}]*)\}', open(aux, encoding='utf-8', errors='replace').read()))
+la = labels(os.path.join(ROOT, r'working\r19_build\main_ijprai_rewritten.aux')); lb = labels(os.path.join(T, 'main_ijprai_rewritten.aux'))
+chg = {k: (la.get(k), lb.get(k)) for k in set(la) | set(lb) if la.get(k) != lb.get(k)}
+out.append('label numbers changed vs r19 (%d labels): %s' % (len(la), chg or 'none'))
+
+# text layer, both PDFs
+for nm, pp in (('pdfLaTeX', PDF), ('Tectonic', TPDF)):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, r'layout_tools\r13_textlayer_scan.py'), REF, pp], capture_output=True, text=True, encoding='utf-8', errors='replace', env=env)
+    open(os.path.join(OUT, 'textlayer_scan_%s_DRAFT.txt' % nm), 'w', encoding='utf-8').write(r.stdout + r.stderr)
+    out += ['textlayer %s: %s' % (nm, l.strip()) for l in r.stdout.splitlines() if re.match(r'\s+(white|invisible|transparent|under 3 pt|off page|replacement|private use|tab or control|command fragment)', l)]
 
 # leftovers
 t = re.sub(r'C2\s+through\s+C5|C1\u2013C5', '', ''.join(p.get_text() for p in b))
