@@ -1,0 +1,313 @@
+\documentclass{ws-ijprai}
+% LAYOUT TEST ONLY (DRAFT). Not part of the paper.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T1]{fontenc}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \IfFileExists{cmex-tounicode.tex}{\input{cmex-tounicode}}{}
+\fi
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\setlength{\paperheight}{297mm}
+\setlength{\paperwidth}{210mm}
+\usepackage[font=footnotesize,labelfont=normalfont,labelsep=period]{caption}
+\renewcommand{\rmdefault}{lmr}% same body font line as the paper (main_ijprai_rewritten.tex line 90)
+\input{notation.tex}
+\input{tablestyle.tex}
+\input{tablestyleA.tex}
+\input{table_layout_DRAFT.tex}
+\providecommand{\citep}[1]{[#1]}
+\renewcommand{\citep}[1]{[#1]}
+\begin{document}
+\hfuzz=0.1pt \hbadness=10000 % the class sets \hfuzz=\maxdimen; reset so overfull boxes are reported
+
+\begin{table}[p]
+\centering
+\caption{[OLD tab:head\_layer\_config] Decoupled Head Layer Configuration}
+
+\tablesetupA
+\begin{tabularboxA}
+\begin{tabular}{l l l c c P{76pt}}
+\toprule
+\tableheaderfont Branch & \tableheaderfont Layer & \tableheaderfont Operator & \tableheaderfont Tensor Dims & \tableheaderfont \shortstack{Act. /\\Norm} & \tableheaderfont Adaptation State \\
+\midrule
+\multirow{4}{*}{\textbf{Cls}} 
+& \texttt{cls.fc1} & Linear FC & $12{,}544 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{cls.fc2} & Linear FC & $1024 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{tri\_emb} & $\ell_2$ Norm & $1024 \to 1024$ & Hypersphere & Non-parametric ($\mathcal{L}_{\mathrm{tri}}$ input) \\
+& \texttt{cls\_score} & CosLinear & $1024 \to 6$ & Cosine ($s{=}20$) & Trainable ($V0$--$V4$) \\
+\midrule
+\multirow{6}{*}{\textbf{Reg}} 
+& \texttt{reg.conv1} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv2} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv3} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv4} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.fc} & Linear FC & $12{,}544 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{bbox\_pred} & Linear FC & $1024 \to 24$ & Linear / None & Trainable ($V0$--$V4$) \\
+\bottomrule
+\end{tabular}
+\end{tabularboxA}
+\tablenoteA{Layer specifications of the decoupled RoI head architecture.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[NEW tab:head\_layer\_config] Decoupled Head Layer Configuration}
+
+\begin{tlaybody}{T{31pt} T{48pt} T{48pt} T{58pt} T{60pt} T{85pt}}
+\toprule
+\tlayhead Branch & \tlayhead Layer & \tlayhead Operator & \tlayhead Tensor Dims & \tlayhead Act. / Norm & \tlayhead Adaptation State \\
+\midrule
+\multirow{4}{*}{\textbf{Cls}} 
+& \texttt{cls.fc1} & Linear FC & $12{,}544 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{cls.fc2} & Linear FC & $1024 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{tri\_emb} & $\ell_2$ Norm & $1024 \to 1024$ & Hypersphere & Non-parametric ($\mathcal{L}_{\mathrm{tri}}$ input) \\
+& \texttt{cls\_score} & CosLinear & $1024 \to 6$ & Cosine ($s{=}20$) & Trainable ($V0$--$V4$) \\
+\midrule
+\multirow{6}{*}{\textbf{Reg}} 
+& \texttt{reg.conv1} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv2} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv3} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.conv4} & Conv ($3{\times}3$) & $256 \times 7 \times 7$ & ReLU / BN & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{reg.fc} & Linear FC & $12{,}544 \to 1024$ & ReLU / None & Frozen $V0$--$V1$; Trainable $V2$--$V4$ \\
+& \texttt{bbox\_pred} & Linear FC & $1024 \to 24$ & Linear / None & Trainable ($V0$--$V4$) \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{Layer specifications of the decoupled RoI head architecture.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[OLD tab:dataset\_counts] Dataset Partition and Categorical Distributions}
+
+\tablesetupA
+\begin{tabularboxA}
+\begin{tabular}{l l r r r r}
+\toprule
+\tableheaderfont Category & \tableheaderfont Role in FSOD & \tableheaderfont Train Split & \tableheaderfont Validation & \tableheaderfont Test Split & \tableheaderfont Total Boxes \\
+\midrule
+\textit{cap} & Base ($\mathcal{C}_{\mathrm{base}}$) & 473 & 6 & 16 & 495 \\
+\textit{label} & Base ($\mathcal{C}_{\mathrm{base}}$) & 684 & 8 & 30 & 722 \\
+\textit{not-crumbled} & Base ($\mathcal{C}_{\mathrm{base}}$) & 540 & 5 & 18 & 563 \\
+\midrule
+\textit{no-cap} & Novel ($\mathcal{C}_{\mathrm{novel}}$) & 378 & 5 & 15 & 398 \\
+\textit{crumbled} & Novel ($\mathcal{C}_{\mathrm{novel}}$) & 303 & 6 & 13 & 322 \\
+\midrule
+\textbf{Total Boxes} & --- & 2{,}378 & 30 & 92 & 2{,}500 \\
+\textbf{Total Images} & --- & 681 & 10 & 25 & 716 \\
+\bottomrule
+\end{tabular}
+\end{tabularboxA}
+\tablenoteA{Partition counts from the dataset metadata. Novel annotations in the training split are removed for base training.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[NEW tab:dataset\_counts] Dataset Partition and Categorical Distributions}
+
+\begin{tlaybody}{T{56pt} T{82pt} N{48pt}{5}{0} N{48pt}{5}{0} N{48pt}{5}{0} N{48pt}{5}{0}}
+\toprule
+\tlayhead Category & \tlayhead Role in FSOD & \tlayhead Train Split & \tlayhead Validation & \tlayhead Test Split & \tlayhead Total Boxes \\
+\midrule
+\textit{cap} & Base ($\mathcal{C}_{\mathrm{base}}$) & \tlaynum{473} & \tlaynum{6} & \tlaynum{16} & \tlaynum{495} \\
+\textit{label} & Base ($\mathcal{C}_{\mathrm{base}}$) & \tlaynum{684} & \tlaynum{8} & \tlaynum{30} & \tlaynum{722} \\
+\textit{not-crumbled} & Base ($\mathcal{C}_{\mathrm{base}}$) & \tlaynum{540} & \tlaynum{5} & \tlaynum{18} & \tlaynum{563} \\
+\midrule
+\textit{no-cap} & Novel ($\mathcal{C}_{\mathrm{novel}}$) & \tlaynum{378} & \tlaynum{5} & \tlaynum{15} & \tlaynum{398} \\
+\textit{crumbled} & Novel ($\mathcal{C}_{\mathrm{novel}}$) & \tlaynum{303} & \tlaynum{6} & \tlaynum{13} & \tlaynum{322} \\
+\midrule
+\textbf{Total Boxes} & --- & \tlaynum{2{,}378} & \tlaynum{30} & \tlaynum{92} & \tlaynum{2{,}500} \\
+\textbf{Total Images} & --- & \tlaynum{681} & \tlaynum{10} & \tlaynum{25} & \tlaynum{716} \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{Partition counts from the dataset metadata. Novel annotations in the training split are removed for base training.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[OLD tab:box\_scale\_stats] Bounding Box Geometric Scale Statistics}
+
+\tablesetupA
+\begin{tabularboxA}
+\begin{tabular}{l c r R{36pt} R{36pt} R{30pt} R{40pt}}
+\toprule
+\tableheaderfont Category & \tableheaderfont Role & \tableheaderfont Boxes & \tableheaderfont Median Width & \tableheaderfont Median Height & \tableheaderfont Rel. Area & \tableheaderfont Small ($<32\,\mathrm{px}$) \\
+\midrule
+\textit{cap} & Base & 473 & $81.0\,\mathrm{px}$ & $48.0\,\mathrm{px}$ & $9.7\%$ & $24.7\%$ \\
+\textit{label} & Base & 684 & $201.0\,\mathrm{px}$ & $126.2\,\mathrm{px}$ & $25.3\%$ & $0.0\%$ \\
+\textit{not-crumbled} & Base & 540 & $170.5\,\mathrm{px}$ & $443.5\,\mathrm{px}$ & $45.1\%$ & $0.0\%$ \\
+\midrule
+\textit{no-cap} & Novel & 378 & $117.0\,\mathrm{px}$ & $50.0\,\mathrm{px}$ & $12.1\%$ & $22.8\%$ \\
+\textit{crumbled} & Novel & 303 & $304.0\,\mathrm{px}$ & $510.0\,\mathrm{px}$ & $61.1\%$ & $0.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{tabularboxA}
+\tablenoteA{Geometric scale parameters computed across all 2{,}500 ground-truth bounding box annotations.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[NEW tab:box\_scale\_stats] Bounding Box Geometric Scale Statistics}
+
+\begin{tlaybody}{T{58pt} T{30pt} N{30pt}{3}{0} N{50pt}{3}{1} N{50pt}{3}{1} N{40pt}{2}{1} N{66pt}{2}{1}}
+\toprule
+\tlayhead Category & \tlayhead Role & \tlayhead Boxes & \tlayhead Median Width & \tlayhead Median Height & \tlayhead Rel. Area & \tlayhead Small ($<32\,\mathrm{px}$) \\
+\midrule
+\textit{cap} & Base & \tlaynum{473} & \tlaynum{81.0}\,px & \tlaynum{48.0}\,px & \tlaynum{9.7}\% & \tlaynum{24.7}\% \\
+\textit{label} & Base & \tlaynum{684} & \tlaynum{201.0}\,px & \tlaynum{126.2}\,px & \tlaynum{25.3}\% & \tlaynum{0.0}\% \\
+\textit{not-crumbled} & Base & \tlaynum{540} & \tlaynum{170.5}\,px & \tlaynum{443.5}\,px & \tlaynum{45.1}\% & \tlaynum{0.0}\% \\
+\midrule
+\textit{no-cap} & Novel & \tlaynum{378} & \tlaynum{117.0}\,px & \tlaynum{50.0}\,px & \tlaynum{12.1}\% & \tlaynum{22.8}\% \\
+\textit{crumbled} & Novel & \tlaynum{303} & \tlaynum{304.0}\,px & \tlaynum{510.0}\,px & \tlaynum{61.1}\% & \tlaynum{0.0}\% \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{Geometric scale parameters computed across all 2{,}500 ground-truth bounding box annotations.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[OLD tab:related\_datasets] Related Industrial Defect Detection Benchmarks}
+
+\tablesetupA
+\begin{tabularboxA}
+\begin{tabular}{l P{80pt} P{38pt} r P{38pt} l}
+\toprule
+\tableheaderfont Benchmark & \tableheaderfont \shortstack[l]{Domain /\\Inspection Focus} & \tableheaderfont \shortstack{Defect\\Types} & \tableheaderfont Images & \tableheaderfont \shortstack{Annotation\\Type} & \tableheaderfont Access \\
+\midrule
+\textbf{MVTec AD} & Industrial objects \& surface textures & 73 classes & 5{,}354 & Mask, Label & Academic \\
+\textbf{VisA} & Electronics, packaging, mechanical parts & Multi-subset & 10{,}821 & Mask, BBox & Academic \\
+\textbf{BTAD} & Manufacturing surface flaw inspection & Surface flaws & 2{,}830 & Mask, BBox & Academic \\
+\textbf{KolektorSDD2} & Commutator defect and crack localization & Scratches & 3{,}335 & Pixel mask & Academic \\
+\textbf{NEU-DET} & Hot-rolled steel strip surface inspection & 6 classes & 1{,}800 & BBox & Academic \\
+\textbf{Real-IAD} & Multi-view industrial metal castings & Multi-class & 150{,}000+ & Mask, BBox & Academic \\
+\midrule
+\textbf{Primary (Ours)} & Industrial container packaging line & 5 (base/nov) & 716 & BBox (COCO) & CC BY 4.0 \\
+\bottomrule
+\end{tabular}
+\end{tabularboxA}
+\tablenoteA{Surveyed from official benchmark sources: MVTec AD~\citep{bergmann2021mvtec}, VisA~\citep{zou2022spot}, BTAD~\citep{mishra2021vtadl}, KolektorSDD2~\citep{bozic2021mixed}, NEU-DET~\citep{he2019surface}, and Real-IAD~\citep{wang2024realiad}.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[NEW tab:related\_datasets] Related Industrial Defect Detection Benchmarks}
+
+\begin{tlaybody}{T{64pt} T{84pt} T{48pt} N{42pt}{7}{0} T{50pt} T{42pt}}
+\toprule
+\tlayhead Benchmark & \tlayhead Domain / Inspection Focus & \tlayhead Defect Types & \tlayhead Images & \tlayhead Annotation Type & \tlayhead Access \\
+\midrule
+\textbf{MVTec AD} & Industrial objects \& surface textures & 73 classes & 5{,}354 & Mask, Label & Academic \\
+\textbf{VisA} & Electronics, packaging, mechanical parts & Multi-subset & \tlaynum{10{,}821} & Mask, BBox & Academic \\
+\textbf{BTAD} & Manufacturing surface flaw inspection & Surface flaws & \tlaynum{2{,}830} & Mask, BBox & Academic \\
+\textbf{KolektorSDD2} & Commutator defect and crack localization & Scratches & \tlaynum{3{,}335} & Pixel mask & Academic \\
+\textbf{NEU-DET} & Hot-rolled steel strip surface inspection & 6 classes & \tlaynum{1{,}800} & BBox & Academic \\
+\textbf{Real-IAD} & Multi-view industrial metal castings & Multi-class & \tlaynum{150{,}000}+ & Mask, BBox & Academic \\
+\midrule
+\textbf{Primary (Ours)} & Industrial container packaging line & 5 (base/nov) & \tlaynum{716} & BBox (COCO) & CC BY 4.0 \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{Surveyed from official benchmark sources: MVTec AD~\citep{bergmann2021mvtec}, VisA~\citep{zou2022spot}, BTAD~\citep{mishra2021vtadl}, KolektorSDD2~\citep{bozic2021mixed}, NEU-DET~\citep{he2019surface}, and Real-IAD~\citep{wang2024realiad}.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[OLD tab:cross\_dataset\_specs] Cross-Dataset Generalization Benchmark Specifications}
+
+\tablesetupA
+\begin{tabularboxA}
+\begin{tabular}{l P{104pt} c c r l}
+\toprule
+\tableheaderfont Benchmark & \tableheaderfont \shortstack[l]{Domain /\\Inspection Focus} & \tableheaderfont \shortstack{Base\\Classes} & \tableheaderfont \shortstack{Novel\\Classes} & \tableheaderfont Images & \tableheaderfont License \\
+\midrule
+\textbf{Primary Line} & Industrial container packaging line & 3 & 2 & 716 & CC BY 4.0 \\
+\textbf{External A} & Fine-grained closure defect inspection & 1 & 1 & 334 & CC BY 4.0 \\
+\textbf{External B} & Cap closure quality inspection & 1 & 1 & 200 & CC BY 4.0 \\
+\textbf{External C} & Structural container deformation & 1 & 1 & 4 & CC BY 4.0 \\
+\textbf{External D} & Post-consumer recycling sorting & 0 & 1 & 56 & CC BY 4.0 \\
+\bottomrule
+\end{tabular}
+\end{tabularboxA}
+\tablenoteA{Specifications of the primary dataset and the four external benchmarks (CC BY 4.0). Image counts are the held-out test splits used for cross-domain transfer. External Dataset C ($N=4$ test images) is an exploratory small-sample split, and External Dataset D contains zero base categories. Full source attributions are provided in the Data Availability statement.}
+\end{table}
+\clearpage
+\begin{table}[p]
+\centering
+\caption{[NEW tab:cross\_dataset\_specs] Cross-Dataset Generalization Benchmark Specifications}
+
+\begin{tlaybody}{T{56pt} T{130pt} N{34pt}{1}{0} N{34pt}{1}{0} N{34pt}{3}{0} T{42pt}}
+\toprule
+\tlayhead Benchmark & \tlayhead Domain / Inspection Focus & \tlayhead Base Classes & \tlayhead Novel Classes & \tlayhead Images & \tlayhead License \\
+\midrule
+\textbf{Primary Line} & Industrial container packaging line & \tlaynum{3} & \tlaynum{2} & \tlaynum{716} & CC BY 4.0 \\
+\textbf{External A} & Fine-grained closure defect inspection & \tlaynum{1} & \tlaynum{1} & \tlaynum{334} & CC BY 4.0 \\
+\textbf{External B} & Cap closure quality inspection & \tlaynum{1} & \tlaynum{1} & \tlaynum{200} & CC BY 4.0 \\
+\textbf{External C} & Structural container deformation & \tlaynum{1} & \tlaynum{1} & \tlaynum{4} & CC BY 4.0 \\
+\textbf{External D} & Post-consumer recycling sorting & \tlaynum{0} & \tlaynum{1} & \tlaynum{56} & CC BY 4.0 \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{Specifications of the primary dataset and the four external benchmarks (CC BY 4.0). Image counts are the held-out test splits used for cross-domain transfer. External Dataset C ($N=4$ test images) is an exploratory small-sample split, and External Dataset D contains zero base categories. Full source attributions are provided in the Data Availability statement.}
+\end{table}
+\clearpage
+
+\begin{table}[p]
+\centering
+\caption{[NEW, P-A, std 8 pt] PLACEHOLDER Layout Test: Ablation-Shaped Table (no results)}
+\begin{tlaybody}{T{32pt} T{57.5pt} N{55pt}{1}{3} N{55pt}{1}{3} N{55pt}{1}{3} N{55pt}{1}{3} N{32pt}{2}{2}}
+\toprule
+\tlayhead Variant & \tlayhead Active Architectural Modules & \tlayhead $n\mathbf{AP}_{50}$ & \tlayhead $b\mathbf{AP}_{50}$ & \tlayhead $\mathbf{mAP}_{50}$ & \tlayhead $\mathbf{FNR}_{\mathrm{def}}$ & \tlayhead Params (M) \\
+\midrule
+$V0$ & TFA base: ResNet-50 + Cosine RoI Head & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V1$ & $V0$ + Zero-Pad Sample Synthesis & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V2$ & $V1$ + Unfrozen Backbone Fine-Tune & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+$V3$ & $V2$ + Masked Hint Distillation ($\lambda_d{=}10$) & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+\textbf{$V4$} & \textbf{$V3$ + Semi-Hard Triplet Loss ($m{=}0.3$)} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaynumb{00.00} \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{PLACEHOLDER. Every value in this table is a placeholder (0.000) used only to test the layout; none is a result. Row labels and module texts follow the ablation table so that wrapping is tested at real length.}
+\end{table}
+
+\clearpage
+
+\begin{table}[p]
+\centering
+\caption{[NEW, P-B, std 7 pt] PLACEHOLDER Layout Test: Ablation-Shaped Table (no results)}
+\renewcommand{\tlaystdfont}{\scriptsize}
+\begin{tlaybody}{T{32pt} T{57.5pt} N{53pt}{1}{3} N{53pt}{1}{3} N{53pt}{1}{3} N{53pt}{1}{3} N{32pt}{2}{2}}
+\toprule
+\tlayhead Variant & \tlayhead Active Architectural Modules & \tlayhead $n\mathbf{AP}_{50}$ & \tlayhead $b\mathbf{AP}_{50}$ & \tlayhead $\mathbf{mAP}_{50}$ & \tlayhead $\mathbf{FNR}_{\mathrm{def}}$ & \tlayhead Params (M) \\
+\midrule
+$V0$ & TFA base: ResNet-50 + Cosine RoI Head & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V1$ & $V0$ + Zero-Pad Sample Synthesis & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V2$ & $V1$ + Unfrozen Backbone Fine-Tune & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+$V3$ & $V2$ + Masked Hint Distillation ($\lambda_d{=}10$) & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+\textbf{$V4$} & \textbf{$V3$ + Semi-Hard Triplet Loss ($m{=}0.3$)} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaynumb{00.00} \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{PLACEHOLDER. Every value in this table is a placeholder (0.000) used only to test the layout; none is a result. Row labels and module texts follow the ablation table so that wrapping is tested at real length.}
+\end{table}
+
+\clearpage
+
+\begin{table}[p]
+\centering
+\caption{[NEW, P-C, std 7 pt, short header] PLACEHOLDER Layout Test: Ablation-Shaped Table (no results)}
+\renewcommand{\tlaystdfont}{\scriptsize}
+\begin{tlaybody}{T{32pt} T{48pt} N{53pt}{1}{3} N{53pt}{1}{3} N{53pt}{1}{3} N{53pt}{1}{3} N{32pt}{2}{2}}
+\toprule
+\tlayhead Variant & \tlayhead Modules & \tlayhead $n\mathbf{AP}_{50}$ & \tlayhead $b\mathbf{AP}_{50}$ & \tlayhead $\mathbf{mAP}_{50}$ & \tlayhead $\mathbf{FNR}_{\mathrm{def}}$ & \tlayhead Params (M) \\
+\midrule
+$V0$ & TFA base: ResNet-50 + Cosine RoI Head & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V1$ & $V0$ + Zero-Pad Sample Synthesis & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{0.00} \\
+$V2$ & $V1$ + Unfrozen Backbone Fine-Tune & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+$V3$ & $V2$ + Masked Hint Distillation ($\lambda_d{=}10$) & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlayms{0.000}{0.000} & \tlaynum{00.00} \\
+\textbf{$V4$} & \textbf{$V3$ + Semi-Hard Triplet Loss ($m{=}0.3$)} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaymsb{0.000}{0.000} & \tlaynumb{00.00} \\
+\bottomrule
+\end{tlaybody}
+\tlaynote{PLACEHOLDER. Every value in this table is a placeholder (0.000) used only to test the layout; none is a result. Row labels and module texts follow the ablation table so that wrapping is tested at real length.}
+\end{table}
+
+\end{document}

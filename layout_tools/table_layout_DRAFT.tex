@@ -1,0 +1,95 @@
+% table_layout_DRAFT.tex -- reusable table layout for ws-ijprai (DRAFT 2026-11-16)
+% NOT loaded by the paper. NOT applied to any results table. Test: layout_rounds/round18_table_layout_DRAFT.
+% New names only (prefix \tlay, column letters T and N); the macros of Tables 1-5 (tablestyleA.tex)
+% and Tables 6-13 (tablestyle.tex) are not changed or redefined.
+% Needs: array, booktabs (both loaded by the paper). No other package.
+%
+%   \begin{table}[!t]\centering
+%   \caption{...}\label{...}              % caption above (class default)
+%   \begin{tlaybody}{T{40pt} N{52pt}{1}{3} ...}
+%   \toprule \tlayhead Variant & \tlayhead $n\mathbf{AP}_{50}$ \\ \midrule
+%   V0 & \tlayms{0.842}{0.021} \\ ...
+%   \bottomrule
+%   \end{tlaybody}
+%   \tlaynote{...}                         % note at exactly the table's width
+%   \end{table}
+
+\makeatletter
+
+% ---------------------------------------------------------------- settings
+\newlength{\tlaycolsep}\setlength{\tlaycolsep}{3pt}   % half the gap between two columns (6 pt gap)
+\newcommand{\tlayfont}{\footnotesize}                 % template table size (8/10 pt)
+\newcommand{\tlayheadfont}{\footnotesize\bfseries}
+\newcommand{\tlaynotefont}{\footnotesize}
+\newcommand{\tlaystretch}{1.15}
+
+% The class's \sloppy sets \hfuzz=\maxdimen inside floats, which hides every overfull box.
+% Each T/N cell resets it locally so a too-narrow column is always reported in the log.
+\newlength{\tlayhfuzz}\setlength{\tlayhfuzz}{0.1pt}
+% ---------------------------------------------------------------- column types
+% T{w}: text, fixed width, ragged right, no hyphenation (words are never split).
+\newcommand{\tlay@textcell}{\raggedright\arraybackslash\hfuzz\tlayhfuzz
+  \hyphenpenalty\@M\exhyphenpenalty\@M\uchyph\z@\hspace{\z@}}
+\newcolumntype{T}[1]{>{\tlay@textcell}p{#1}}
+% N{w}{int digits}{decimals}: numeric, fixed width, centred block, decimal points aligned.
+% Every number in the column is built from the same boxes (integer part right-aligned, point,
+% decimals left-aligned), measured on BOLD digits, so normal and bold values line up exactly.
+\newlength{\tlay@digw}\newlength{\tlay@ptw}\newlength{\tlay@intw}\newlength{\tlay@fracw}
+\newcount\tlay@int\newcount\tlay@dec
+\newcommand{\tlay@numcell}[2]{\centering\arraybackslash\hfuzz\tlayhfuzz
+  \hyphenpenalty\@M\exhyphenpenalty\@M\tlay@int=#1\relax\tlay@dec=#2\relax}
+\newcolumntype{N}[3]{>{\tlay@numcell{#2}{#3}}p{#1}}
+% measure the boxes in the CURRENT font (so a smaller std font gets its own, matching boxes)
+\newcommand{\tlay@setw}{\settowidth{\tlay@digw}{\bfseries 0}\settowidth{\tlay@ptw}{\bfseries .}%
+  \setlength{\tlay@intw}{\tlay@int\tlay@digw}\setlength{\tlay@fracw}{\tlay@dec\tlay@digw}}
+
+% ---------------------------------------------------------------- numbers
+% \tlaynum{0.842}: decimal-aligned number. \tlayms{0.842}{0.021}: mean +- std in one unbreakable box.
+% \tlaynumb, \tlaymsb: bold versions (use only where the table bolds a value now).
+% \tlaystdfont: font of the std part. Default = same size as the mean (template table size).
+%   Optional compact setting, for tables that cannot fit otherwise: \renewcommand{\tlaystdfont}{\scriptsize} (7 pt).
+\newcommand{\tlaystdfont}{}
+\newcount\tlay@cnt
+\def\tlay@count#1{\ifx#1\relax\else\advance\tlay@cnt\@ne\expandafter\tlay@count\fi}
+\def\tlay@split#1.#2.#3\@nil{%
+  \tlay@cnt\z@\tlay@count#2\relax
+  \ifnum\tlay@cnt=\tlay@dec\else
+    \PackageWarning{tablelayout}{`#1.#2' has \the\tlay@cnt\space decimals, column expects \the\tlay@dec}\fi
+  \tlay@setw
+  \setbox\z@\hbox{#1}%
+  \ifdim\wd\z@>\tlay@intw
+    \PackageWarning{tablelayout}{integer part `#1' wider than its column box}\fi
+  \makebox[\tlay@intw][r]{#1}%
+  \ifnum\tlay@dec>\z@\makebox[\tlay@ptw][l]{.}\makebox[\tlay@fracw][l]{#2}\fi}
+\newcommand{\tlay@n}[1]{\tlay@split#1..\@nil}
+\newcommand{\tlaynum}[1]{\mbox{\tlay@n{#1}}}
+\newcommand{\tlaynumb}[1]{\mbox{\bfseries\tlay@n{#1}}}
+% the +- is set at normal weight in bold cells too (the digits carry the emphasis), so every
+% +- is the same glyph and the std decimals align across bold and normal rows.
+% The gap around +- is a fixed length (\, is 1/6 em, and the bold em is wider, which shifted bold std values).
+\newlength{\tlaypmsep}\setlength{\tlaypmsep}{1.33pt}   % = \, at 8 pt
+\newcommand{\tlay@pm}{\kern\tlaypmsep\ensuremath{\pm}\kern\tlaypmsep}
+\newcommand{\tlayms}[2]{\mbox{\tlay@n{#1}\tlay@pm{\tlaystdfont\tlay@n{#2}}}}
+\newcommand{\tlaymsb}[2]{\mbox{\bfseries\tlay@n{#1}\tlay@pm{\tlaystdfont\tlay@n{#2}}}}
+
+% ---------------------------------------------------------------- header
+\newcommand{\tlayhead}{\tlayheadfont}   % switch, like \tableheaderfont; headers wrap inside T/N widths
+
+% ---------------------------------------------------------------- body and note
+% tlaybody[colsep]{colspec}: no outer padding (@{}), so the width = sum of column widths
+% + 2*colsep*(columns-1). Width is written to the log and checked against \textwidth.
+\newsavebox{\tlay@box}\newlength{\tlaywidth}
+\newenvironment{tlaybody}[2][\tlaycolsep]%
+  {\begin{lrbox}{\tlay@box}\tlayfont\setlength{\tabcolsep}{#1}%
+   \renewcommand{\arraystretch}{\tlaystretch}\begin{tabular}{@{}#2@{}}}%
+  {\end{tabular}\end{lrbox}\global\tlaywidth=\wd\tlay@box
+   \typeout{tablelayout: table width \the\tlaywidth\space(text block \the\textwidth)}%
+   \ifdim\tlaywidth>\textwidth
+     \PackageWarning{tablelayout}{table is \the\tlaywidth\space wide, text block is \the\textwidth}\fi
+   \usebox{\tlay@box}}
+% Note in the same style as \tablenoteA (Tables 1-5): bold "Note:", flush left, at table width.
+\newcommand{\tlaynote}[1]{%
+  \par\vskip 3pt
+  {\centering\parbox{\tlaywidth}{\raggedright\tlaynotefont\textbf{Note:} #1}\par}}
+
+\makeatother
